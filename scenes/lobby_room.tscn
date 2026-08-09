@@ -1,0 +1,157 @@
+[gd_scene format=3 uid="uid://diollkiordjir"]
+
+[ext_resource type="Script" uid="uid://jgfk5u31iags" path="res://scripts/lobby_room.gd" id="1_lsthe"]
+[ext_resource type="Texture2D" uid="uid://buwb47ghby0ct" path="res://sprites/icon.svg" id="1_wjbq6"]
+
+[node name="lobby_room" type="Control" unique_id=1254359202]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lsthe")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=332489657]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 50.0
+offset_top = -64.0
+offset_right = 350.0
+offset_bottom = 64.0
+grow_vertical = 2
+
+[node name="icon" type="TextureRect" parent="HBoxContainer" unique_id=1914923704]
+layout_mode = 2
+texture = ExtResource("1_wjbq6")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1500844101]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="ready" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=95084459]
+layout_mode = 2
+text = "READY"
+
+[node name="change" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=1055062778]
+layout_mode = 2
+text = "CHANGE ARCHETYPE"
+
+[node name="players" type="VBoxContainer" parent="." unique_id=1610542959]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -252.0
+offset_top = -262.0
+offset_right = -100.0
+offset_bottom = 262.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="player1" type="HBoxContainer" parent="players" unique_id=873547696]
+layout_mode = 2
+
+[node name="bar1" type="ColorRect" parent="players/player1" unique_id=1181195169]
+custom_minimum_size = Vector2(20, 0)
+custom_maximum_size = Vector2(-1, 60)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 20)
+color = Color(1, 0, 0, 1)
+
+[node name="icon" type="TextureRect" parent="players/player1" unique_id=2047187307]
+custom_maximum_size = Vector2(100, 100)
+layout_mode = 2
+texture = ExtResource("1_wjbq6")
+
+[node name="player2" type="HBoxContainer" parent="players" unique_id=1855553508]
+layout_mode = 2
+
+[node name="bar2" type="ColorRect" parent="players/player2" unique_id=1963900786]
+custom_minimum_size = Vector2(20, 0)
+custom_maximum_size = Vector2(-1, 60)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 20)
+color = Color(1, 0, 0, 1)
+
+[node name="icon" type="TextureRect" parent="players/player2" unique_id=1302873017]
+custom_maximum_size = Vector2(100, 100)
+layout_mode = 2
+texture = ExtResource("1_wjbq6")
+
+[node name="player3" type="HBoxContainer" parent="players" unique_id=1898702542]
+layout_mode = 2
+
+[node name="bar3" type="ColorRect" parent="players/player3" unique_id=116423430]
+custom_minimum_size = Vector2(20, 0)
+custom_maximum_size = Vector2(-1, 60)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 20)
+color = Color(1, 0, 0, 1)
+
+[node name="icon" type="TextureRect" parent="players/player3" unique_id=986626622]
+custom_maximum_size = Vector2(100, 100)
+layout_mode = 2
+texture = ExtResource("1_wjbq6")
+
+[node name="player4" type="HBoxContainer" parent="players" unique_id=903086916]
+layout_mode = 2
+
+[node name="bar4" type="ColorRect" parent="players/player4" unique_id=145286029]
+custom_minimum_size = Vector2(20, 0)
+custom_maximum_size = Vector2(-1, 60)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 20)
+color = Color(1, 0, 0, 1)
+
+[node name="icon" type="TextureRect" parent="players/player4" unique_id=1479698438]
+custom_maximum_size = Vector2(100, 100)
+layout_mode = 2
+texture = ExtResource("1_wjbq6")
+
+[node name="player5" type="HBoxContainer" parent="players" unique_id=1974873251]
+layout_mode = 2
+
+[node name="bar5" type="ColorRect" parent="players/player5" unique_id=90023216]
+custom_minimum_size = Vector2(20, 0)
+custom_maximum_size = Vector2(-1, 60)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 20)
+color = Color(1, 0, 0, 1)
+
+[node name="icon" type="TextureRect" parent="players/player5" unique_id=1718043919]
+custom_maximum_size = Vector2(100, 100)
+layout_mode = 2
+texture = ExtResource("1_wjbq6")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1392236871]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -53.0
+offset_top = -148.0
+offset_right = 53.0
+offset_bottom = -90.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="code_label" type="Label" parent="VBoxContainer" unique_id=547458167]
+layout_mode = 2
+text = "CODE"
+horizontal_alignment = 1
+
+[node name="start_game" type="Button" parent="VBoxContainer" unique_id=37966279]
+layout_mode = 2
+text = "START GAME"

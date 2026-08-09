@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://bnve2ane4doea"]
+
+[ext_resource type="Script" uid="uid://cn2prph1ibsej" path="res://scripts/main_menu.gd" id="1_l6cm7"]
+
+[node name="main_menu" type="Control" unique_id=1913305980]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_l6cm7")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=569965145]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -61.0
+offset_top = -33.0
+offset_right = 61.0
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="server" type="Button" parent="VBoxContainer" unique_id=989228855]
+layout_mode = 2
+text = "CREATE LOBBY"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=2002014282]
+layout_mode = 2
+
+[node name="LineEdit" type="LineEdit" parent="VBoxContainer/HBoxContainer" unique_id=1941061135]
+layout_mode = 2
+placeholder_text = "enter code"
+max_length = 8
+
+[node name="client" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=684998836]
+layout_mode = 2
+text = "JOIN"
+
+[connection signal="pressed" from="VBoxContainer/server" to="." method="_on_server_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/client" to="." method="_on_client_pressed"]

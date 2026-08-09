@@ -11,13 +11,13 @@ config_version=5
 [application]
 
 config/name="Cyberpunk Breakout"
-run/main_scene="uid://bjgr0rb011db0"
+run/main_scene="uid://bnve2ane4doea"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://sprites/icon.svg"
 
 [autoload]
 
-HighLevelNetworkHandler="*uid://cicqf4jtolgna"
+NetworkManager="*uid://cicqf4jtolgna"
 
 [physics]
 
