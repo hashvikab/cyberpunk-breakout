@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cx6tr3lx2l5tp"]
+
+[ext_resource type="Script" uid="uid://dga5inw3ywvn0" path="res://scripts/archetype_scripts/hacker_player.gd" id="1_8rt00"]
+[ext_resource type="Texture2D" uid="uid://ojn5jormcujn" path="res://sprites/placeholder_hacker.png" id="2_wn6x8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ixvkj"]
+size = Vector2(64, 64)
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_pll76"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+
+[node name="hacker_player" type="CharacterBody2D" unique_id=594108078]
+script = ExtResource("1_8rt00")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=544330672]
+texture = ExtResource("2_wn6x8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1379950485]
+shape = SubResource("RectangleShape2D_ixvkj")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1817296762]
+replication_config = SubResource("SceneReplicationConfig_pll76")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2066872073]
+enabled = false

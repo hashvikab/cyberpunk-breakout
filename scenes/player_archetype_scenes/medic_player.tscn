@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://crpipp0o6mvxr"]
+
+[ext_resource type="Script" uid="uid://dy5qvqpb7c7yy" path="res://scripts/archetype_scripts/medic_player.gd" id="1_5ukku"]
+[ext_resource type="Texture2D" uid="uid://cg0ncbdx0bd84" path="res://sprites/placeholder_medic.png" id="2_ndu6x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2vwv1"]
+size = Vector2(64, 64)
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_u5nuh"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+
+[node name="medic_player" type="CharacterBody2D" unique_id=201079357]
+script = ExtResource("1_5ukku")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=438612514]
+texture = ExtResource("2_ndu6x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=465247944]
+shape = SubResource("RectangleShape2D_2vwv1")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=2063966981]
+replication_config = SubResource("SceneReplicationConfig_u5nuh")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=478462381]
+enabled = false

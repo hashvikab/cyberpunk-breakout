@@ -1,4 +1,5 @@
 extends Node
+# please do not touch this code even idk how it works
 
 const PORT = 8910
 var peer = ENetMultiplayerPeer.new()
@@ -10,7 +11,7 @@ signal player_list_updated
 var max_players = 5
 
 var lobby = "res://scenes/lobby_room.tscn"
-var start_level = "res://scenes/level1.tscn"
+var start_level = "res://scenes/levels/level_1.tscn"
 
 func _ready():
 	multiplayer.peer_connected.connect(_on_peer_connected)
@@ -90,21 +91,28 @@ func set_player_ready(is_ready: bool):
 	if multiplayer.is_server():
 		rpc("sync_player_list", players)
 
-const MAX_ARCHETYPES = 5
+# Called when player clicks the respective archetype in the selection panel
+# {0 : no selection, 1 : tank, 2 : hacker, 3 : medic, 4 : diplomat}
 @rpc("any_peer", "call_local", "reliable")
-func change_archetype():
+func select_archetype(requested_id: int):
 	var sender_id = multiplayer.get_remote_sender_id()
 	if sender_id == 0:
 		sender_id = multiplayer.get_unique_id()
 		
-	if players.has(sender_id):
-		var current = players[sender_id]["archetype"]
-		# Increments and loops (0 or 5 becomes 1, 1 becomes 2, etc.)
-		players[sender_id]["archetype"] = (current % MAX_ARCHETYPES) + 1
-		
-	# Server broadcasts updated player data to everyone
+	# ONLY the Server validates and assigns choices
 	if multiplayer.is_server():
-		rpc("sync_player_list", players)
+		var is_taken = false
+		
+		# Check if ANY OTHER player already has this archetype
+		for peer_id in players:
+			if peer_id != sender_id and players[peer_id]["archetype"] == requested_id:
+				is_taken = true
+				break
+				
+		# If available, set it and sync to everyone
+		if not is_taken:
+			players[sender_id]["archetype"] = requested_id
+			rpc("sync_player_list", players)
 
 # IP Converters
 func ip_to_code(ip_str: String) -> String:

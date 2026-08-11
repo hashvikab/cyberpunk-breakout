@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dp02l5ykkpdcq"]
+
+[ext_resource type="Script" uid="uid://cklesubp48h4m" path="res://scripts/archetype_scripts/diplomat_player.gd" id="1_t8x4c"]
+[ext_resource type="Texture2D" uid="uid://cq13kprwwgjym" path="res://sprites/placeholder_diplomat.png" id="2_t8x4c"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jbd3t"]
+size = Vector2(64, 64)
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_u5nuh"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+
+[node name="diplomat_player" type="CharacterBody2D" unique_id=2112807375]
+script = ExtResource("1_t8x4c")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1003147676]
+texture = ExtResource("2_t8x4c")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1041585934]
+shape = SubResource("RectangleShape2D_jbd3t")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=647352463]
+replication_config = SubResource("SceneReplicationConfig_u5nuh")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1343233733]
+enabled = false
