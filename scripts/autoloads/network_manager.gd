@@ -8,7 +8,7 @@ var peer = ENetMultiplayerPeer.new()
 var players = {}
 var current_room_code = ""
 signal player_list_updated
-var max_players = 5
+var max_players = 4
 
 var lobby = "res://scenes/lobby_room.tscn"
 var start_level = "res://scenes/levels/level_1.tscn"
@@ -114,22 +114,56 @@ func select_archetype(requested_id: int):
 			players[sender_id]["archetype"] = requested_id
 			rpc("sync_player_list", players)
 
-# IP Converters
+
+# Secret key to scramble the IP bytes (Choose any 4 random numbers between 1 and 255)
+const SECRET_KEY: Array[int] = [0x5A, 0x3F, 0x91, 0xC4]
+const BASE32_ALPHABET: String = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"
+
+# Converts local IP to a 6-character room code
 func ip_to_code(ip_str: String) -> String:
 	var parts = ip_str.split(".")
 	if parts.size() != 4: return ""
+	
+	# We only encode the last 2 octets of local IPs (e.g. 192.168.X.Y) plus a salt
+	var salt = randi_range(1, 255)
+	var byte1 = parts[2].to_int() ^ SECRET_KEY[2] ^ salt
+	var byte2 = parts[3].to_int() ^ SECRET_KEY[3] ^ salt
+	
+	# Pack 3 bytes (Salt, Scrambled Octet 3, Scrambled Octet 4) into a 24-bit integer
+	var packed_val: int = (salt << 16) | (byte1 << 8) | byte2
+	
+	# Convert 24-bit integer to 5 Base32 characters (5 bits per character)
 	var code = ""
-	for part in parts:
-		code += "%02X" % part.to_int()
+	for i in range(5):
+		var index = (packed_val >> (20 - (i * 5))) & 0x1F
+		code += BASE32_ALPHABET[index]
+		
 	return code
 
+# Decodes a 6-character room code back into an IP address
 func code_to_ip(code_str: String) -> String:
 	code_str = code_str.strip_edges().to_upper()
-	if code_str.length() != 8: return ""
-	var parts = []
-	for i in range(0, 8, 2):
-		parts.append(str(code_str.substr(i, 2).hex_to_int()))
-	return ".".join(parts)
+	if code_str.length() < 5: return ""
+	
+	# Decode Base32 characters back into a 24-bit integer
+	var packed_val: int = 0
+	for i in range(5):
+		var char_idx = BASE32_ALPHABET.find(code_str[i])
+		if char_idx == -1: return "" # Invalid character
+		packed_val = (packed_val << 5) | char_idx
+		
+	# Unpack the 3 bytes
+	var salt = (packed_val >> 16) & 0xFF
+	var byte1 = (packed_val >> 8) & 0xFF
+	var byte2 = packed_val & 0xFF
+	
+	# Unscramble octets
+	var orig_octet3 = str(byte1 ^ SECRET_KEY[2] ^ salt)
+	var orig_octet4 = str(byte2 ^ SECRET_KEY[3] ^ salt)
+	
+	# Reconstruct local subnet IP (assumes standard local network prefix)
+	var local_prefix = _get_local_ip().split(".")
+	return local_prefix[0] + "." + local_prefix[1] + "." + orig_octet3 + "." + orig_octet4
 
 func _get_local_ip() -> String:
 	for ip in IP.get_local_addresses():
