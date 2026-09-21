@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://buwb47ghby0ct" path="res://sprites/icon.svg" id="1_wjbq6"]
 [ext_resource type="Texture2D" uid="uid://dwqsnlfvud364" path="res://sprites/placeholder_tank.png" id="3_ovwvm"]
 [ext_resource type="Texture2D" uid="uid://ojn5jormcujn" path="res://sprites/placeholder_hacker.png" id="4_ejmfx"]
-[ext_resource type="Texture2D" uid="uid://cg0ncbdx0bd84" path="res://sprites/placeholder_medic.png" id="5_0idps"]
+[ext_resource type="Texture2D" uid="uid://cg0ncbdx0bd84" path="res://sprites/placeholder_engineer.png" id="5_0idps"]
 [ext_resource type="Texture2D" uid="uid://cq13kprwwgjym" path="res://sprites/placeholder_diplomat.png" id="6_wyy22"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_2ebkc"]

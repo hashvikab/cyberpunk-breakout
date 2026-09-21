@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cg0ncbdx0bd84"
-path="res://.godot/imported/placeholder_medic.png-8ef35627f95a67344c768e8d541e38c4.ctex"
+path="res://.godot/imported/placeholder_engineer.png-905c89f09fd6c3a5701719386a7a5a44.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/placeholder_medic.png"
-dest_files=["res://.godot/imported/placeholder_medic.png-8ef35627f95a67344c768e8d541e38c4.ctex"]
+source_file="res://sprites/placeholder_engineer.png"
+dest_files=["res://.godot/imported/placeholder_engineer.png-905c89f09fd6c3a5701719386a7a5a44.ctex"]
 
 [params]
 

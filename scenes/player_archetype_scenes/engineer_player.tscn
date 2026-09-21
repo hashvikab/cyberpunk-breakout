@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://crpipp0o6mvxr"]
+
+[ext_resource type="Script" uid="uid://dy5qvqpb7c7yy" path="res://scripts/archetype_scripts/engineer_player.gd" id="1_fll3w"]
+[ext_resource type="Texture2D" uid="uid://cg0ncbdx0bd84" path="res://sprites/placeholder_engineer.png" id="2_fll3w"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2vwv1"]
+size = Vector2(64, 64)
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_u5nuh"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2ebkc"]
+radius = 66.37017
+
+[node name="engineer_player" type="CharacterBody2D" unique_id=201079357 groups=["Players"]]
+slide_on_ceiling = false
+platform_on_leave = 2
+platform_floor_layers = 4294967040
+script = ExtResource("1_fll3w")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=438612514]
+texture = ExtResource("2_fll3w")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=465247944]
+shape = SubResource("RectangleShape2D_2vwv1")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=2063966981]
+replication_config = SubResource("SceneReplicationConfig_u5nuh")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=478462381]
+enabled = false
+
+[node name="interaction_area" type="Area2D" parent="." unique_id=1921248297]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interaction_area" unique_id=766854604]
+shape = SubResource("CircleShape2D_2ebkc")

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c0wvvql61vodv" path="res://scripts/level_scripts/level_1.gd" id="1_6iamk"]
 [ext_resource type="Texture2D" uid="uid://buwb47ghby0ct" path="res://sprites/icon.svg" id="2_nsrm0"]
+[ext_resource type="PackedScene" uid="uid://cvlhc1fks58aq" path="res://scenes/keycard_door.tscn" id="3_nsrm0"]
 
 [node name="level_1" type="Node2D" unique_id=737241630]
 script = ExtResource("1_6iamk")
@@ -29,3 +30,7 @@ position = Vector2(194, 265)
 
 [node name="diplomat_spawn" type="Marker2D" parent="spawn_points" unique_id=228841935]
 position = Vector2(468, 250)
+
+[node name="keycard_door" parent="." unique_id=511785655 instance=ExtResource("3_nsrm0")]
+position = Vector2(694, 272)
+required_archetype = 3

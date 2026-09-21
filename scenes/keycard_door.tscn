@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://cvlhc1fks58aq"]
+
+[ext_resource type="Script" uid="uid://d0eemj3k4uf2b" path="res://scripts/keycard_door.gd" id="1_lowqs"]
+
+[sub_resource type="Gradient" id="Gradient_8rnlp"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_2ebkc"]
+gradient = SubResource("Gradient_8rnlp")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2ebkc"]
+size = Vector2(256, 40)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ttxdt"]
+radius = 132.96616
+
+[node name="keycard_door" type="StaticBody2D" unique_id=511785655]
+script = ExtResource("1_lowqs")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1561297405]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = -20.0
+offset_right = 128.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture1D_2ebkc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=658338443]
+shape = SubResource("RectangleShape2D_2ebkc")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1074975452]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=917622241]
+shape = SubResource("CircleShape2D_ttxdt")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_body_exited"]

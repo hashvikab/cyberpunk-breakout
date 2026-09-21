@@ -15,7 +15,7 @@ var archetype_icons = [
 	"res://sprites/icon.svg",
 	"res://sprites/placeholder_tank.png",
 	"res://sprites/placeholder_hacker.png",
-	"res://sprites/placeholder_medic.png",
+	"res://sprites/placeholder_engineer.png",
 	"res://sprites/placeholder_diplomat.png"
 ]
 

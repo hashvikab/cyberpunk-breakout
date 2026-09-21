@@ -11,7 +11,12 @@ properties/0/path = NodePath(".:position")
 properties/0/spawn = true
 properties/0/replication_mode = 1
 
-[node name="tank_player" type="CharacterBody2D" unique_id=2055323748]
+[sub_resource type="CircleShape2D" id="CircleShape2D_68euf"]
+radius = 66.37017
+
+[node name="tank_player" type="CharacterBody2D" unique_id=2055323748 groups=["Players"]]
+slide_on_ceiling = false
+platform_on_leave = 2
 platform_floor_layers = 4294967040
 script = ExtResource("1_68euf")
 
@@ -26,3 +31,8 @@ replication_config = SubResource("SceneReplicationConfig_dqkch")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=453075535]
 enabled = false
+
+[node name="interaction_area" type="Area2D" parent="." unique_id=414781255]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interaction_area" unique_id=713940821]
+shape = SubResource("CircleShape2D_68euf")

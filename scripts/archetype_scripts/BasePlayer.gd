@@ -4,6 +4,8 @@
 class_name BasePlayer
 extends CharacterBody2D
 
+@onready var interaction_area: Area2D = $interaction_area
+
 var speed = 300.0
 var health = 0
 
@@ -20,6 +22,22 @@ func _physics_process(_delta: float) -> void:
 	velocity = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down") * speed
 	
 	move_and_slide()
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not is_multiplayer_authority():
+		return
+	
+	if event.is_action_pressed("interact"):
+		_try_interact()
+
+func _try_interact() -> void:
+	# Get all interactable objects (doors) currently inside the interaction range
+	var overlapping_areas: Array[Area2D] = interaction_area.get_overlapping_areas()
+	
+	for area in overlapping_areas:
+		# Check if the parent of the area has the interact receiver method
+		if area.get_parent().has_method("interact_requested"):
+			area.get_parent().rpc("interact_requested")
 
 func take_damage(damage):
 	health -= damage

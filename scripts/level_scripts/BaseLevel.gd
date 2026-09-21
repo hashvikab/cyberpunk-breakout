@@ -7,7 +7,7 @@ extends Node2D
 @export var archetype_scenes: Array[PackedScene] = [
 	preload("res://scenes/player_archetype_scenes/tank_player.tscn"),
 	preload("res://scenes/player_archetype_scenes/hacker_player.tscn"),
-	preload("res://scenes/player_archetype_scenes/medic_player.tscn"),
+	preload("res://scenes/player_archetype_scenes/engineer_player.tscn"),
 	preload("res://scenes/player_archetype_scenes/diplomat_player.tscn")
 ]
 
