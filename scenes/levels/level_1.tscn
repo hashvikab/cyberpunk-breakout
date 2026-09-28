@@ -1,8 +1,19 @@
-[gd_scene format=3 uid="uid://cow2ncp80cvrs"]
+[gd_scene format=4 uid="uid://cow2ncp80cvrs"]
 
 [ext_resource type="Script" uid="uid://c0wvvql61vodv" path="res://scripts/level_scripts/level_1.gd" id="1_6iamk"]
 [ext_resource type="Texture2D" uid="uid://buwb47ghby0ct" path="res://sprites/icon.svg" id="2_nsrm0"]
 [ext_resource type="PackedScene" uid="uid://cvlhc1fks58aq" path="res://scenes/keycard_door.tscn" id="3_nsrm0"]
+[ext_resource type="PackedScene" uid="uid://bg8g5jfifaqkt" path="res://scenes/vent.tscn" id="4_x42e6"]
+[ext_resource type="PackedScene" uid="uid://diagaw3pqtn60" path="res://scenes/UI/player_hud.tscn" id="5_6761a"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_x42e6"]
+texture = ExtResource("2_nsrm0")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_2ebkc"]
+tile_size = Vector2i(128, 128)
+sources/1 = SubResource("TileSetAtlasSource_x42e6")
 
 [node name="level_1" type="Node2D" unique_id=737241630]
 script = ExtResource("1_6iamk")
@@ -11,6 +22,11 @@ script = ExtResource("1_6iamk")
 position = Vector2(632.5, 385)
 scale = Vector2(10.8828125, 7.015625)
 texture = ExtResource("2_nsrm0")
+
+[node name="TEST_VENT_TILE_MAP" type="TileMapLayer" parent="." unique_id=973823115]
+visible = false
+tile_map_data = PackedByteArray("AAABAAYAAQAAAAAAAAABAAcAAQAAAAAAAAABAAgAAQAAAAAAAAABAAkAAQAAAAAAAAACAAkAAQAAAAAAAAACAAgAAQAAAAAAAAACAAcAAQAAAAAAAAACAAYAAQAAAAAAAAADAAgAAQAAAAAAAAAEAAgAAQAAAAAAAAAFAAgAAQAAAAAAAAAGAAgAAQAAAAAAAAAHAAgAAQAAAAAAAAAHAAkAAQAAAAAAAAAGAAkAAQAAAAAAAAAFAAkAAQAAAAAAAAAEAAkAAQAAAAAAAAADAAkAAQAAAAAAAAA=")
+tile_set = SubResource("TileSet_2ebkc")
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=339973814]
 spawn_path = NodePath("../players")
@@ -33,4 +49,9 @@ position = Vector2(468, 250)
 
 [node name="keycard_door" parent="." unique_id=511785655 instance=ExtResource("3_nsrm0")]
 position = Vector2(694, 272)
-required_archetype = 3
+
+[node name="vent" parent="." unique_id=1231732368 node_paths=PackedStringArray("vent_map") instance=ExtResource("4_x42e6")]
+position = Vector2(263, 742)
+vent_map = NodePath("../TEST_VENT_TILE_MAP")
+
+[node name="PlayerHUD" parent="." unique_id=2147139963 instance=ExtResource("5_6761a")]

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dga5inw3ywvn0" path="res://scripts/archetype_scripts/hacker_player.gd" id="1_8rt00"]
 [ext_resource type="Texture2D" uid="uid://ojn5jormcujn" path="res://sprites/placeholder_hacker.png" id="2_wn6x8"]
+[ext_resource type="PackedScene" uid="uid://diagaw3pqtn60" path="res://scenes/UI/player_hud.tscn" id="3_wn6x8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ixvkj"]
 size = Vector2(64, 64)
@@ -15,6 +16,7 @@ properties/0/replication_mode = 1
 radius = 66.37017
 
 [node name="hacker_player" type="CharacterBody2D" unique_id=594108078 groups=["Players"]]
+collision_layer = 2
 slide_on_ceiling = false
 platform_on_leave = 2
 platform_floor_layers = 4294967040
@@ -36,3 +38,5 @@ enabled = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="interaction_area" unique_id=1238548193]
 shape = SubResource("CircleShape2D_8rt00")
+
+[node name="player_hud" parent="." unique_id=2147139963 instance=ExtResource("3_wn6x8")]

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dy5qvqpb7c7yy" path="res://scripts/archetype_scripts/engineer_player.gd" id="1_fll3w"]
 [ext_resource type="Texture2D" uid="uid://cg0ncbdx0bd84" path="res://sprites/placeholder_engineer.png" id="2_fll3w"]
+[ext_resource type="PackedScene" uid="uid://diagaw3pqtn60" path="res://scenes/UI/player_hud.tscn" id="3_4f54a"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2vwv1"]
 size = Vector2(64, 64)
@@ -14,7 +15,8 @@ properties/0/replication_mode = 1
 [sub_resource type="CircleShape2D" id="CircleShape2D_2ebkc"]
 radius = 66.37017
 
-[node name="engineer_player" type="CharacterBody2D" unique_id=201079357 groups=["Players"]]
+[node name="engineer_player" type="CharacterBody2D" unique_id=201079357 groups=["Engineer", "Players"]]
+collision_layer = 2
 slide_on_ceiling = false
 platform_on_leave = 2
 platform_floor_layers = 4294967040
@@ -36,3 +38,5 @@ enabled = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="interaction_area" unique_id=766854604]
 shape = SubResource("CircleShape2D_2ebkc")
+
+[node name="player_hud" parent="." unique_id=2147139963 instance=ExtResource("3_4f54a")]

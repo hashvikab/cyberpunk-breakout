@@ -17,19 +17,22 @@ var players_in_range: Array[int] = []
 @onready var sprite: TextureRect = $TextureRect # Or AnimatedSprite2D / AnimationPlayer
 
 func _on_body_entered(body: Node2D) -> void:
-	if body is BasePlayer:
+	if body.is_in_group("Players"):
 		var peer_id = body.name.to_int()
 		if not players_in_range.has(peer_id):
 			players_in_range.append(peer_id)
 
 func _on_body_exited(body: Node2D) -> void:
-	if body is BasePlayer:
+	if body.is_in_group("Players"):
 		var peer_id = body.name.to_int()
 		players_in_range.erase(peer_id)
 
+func interact(_interacting_player: Node2D):
+	rpc("open_requested")
+
 # Called directly from BasePlayer's _try_interact() via area.rpc("interact_requested")
 @rpc("any_peer", "call_local", "reliable")
-func interact_requested():
+func open_requested():
 	# only the host evaluates the door conditions
 	if not multiplayer.is_server() || is_open:
 		return

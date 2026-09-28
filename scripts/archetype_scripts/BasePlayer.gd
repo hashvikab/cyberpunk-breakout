@@ -36,8 +36,8 @@ func _try_interact() -> void:
 	
 	for area in overlapping_areas:
 		# Check if the parent of the area has the interact receiver method
-		if area.get_parent().has_method("interact_requested"):
-			area.get_parent().rpc("interact_requested")
+		if area.get_parent().has_method("interact"):
+			area.get_parent().interact(self)
 
 func take_damage(damage):
 	health -= damage

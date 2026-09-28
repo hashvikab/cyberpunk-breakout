@@ -1,0 +1,3 @@
+[gd_scene format=3 uid="uid://diagaw3pqtn60"]
+
+[node name="player_hud" type="CanvasLayer" unique_id=2147139963]
