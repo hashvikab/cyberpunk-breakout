@@ -3,11 +3,10 @@ extends Control
 
 signal dial_completed
 
-@export var level: int = 1
-@export var needle_speed: float = 2.5
-@export var target_width: float = 0.5
+var level: int = 1
 
-
+var needle_speed: float = 2.5
+var target_width: float = 0.5
 var arc_start = TAU/4 + 0.6
 var arc_end = 5*TAU/4 - 0.6
 
@@ -19,14 +18,23 @@ var running = false
 var dial_center = global_position
 var dial_radius: float = 70.0
 
+var main_arc_col
+var target_col
+
 func start_dial():
+	target_angles.clear()
+	targets_count = 0
+	
+	main_arc_col = Color.WHITE
+	target_col = Color.GREEN
+	
 	global_position += Vector2(randf_range(-50.0, 50.0), randf_range(-50.0, 50.0))
 	self.visible = true
 	
 	var min_separation = target_width + 0.3
 	for i in range(level):
 		var attempts = 0
-		var new_angle = randf_range(arc_start + target_width, TAU - target_width)
+		var new_angle = randf_range(arc_start + min_separation, arc_end - target_width)
 		var valid = false
 		while not valid and attempts < 100:
 			valid = true
@@ -36,7 +44,7 @@ func start_dial():
 					valid = false
 					break
 			if not valid:
-				new_angle = randf_range(arc_start + target_width, TAU - target_width)
+				new_angle = randf_range(arc_start + min_separation, arc_end - target_width)
 				attempts += 1
 		
 		target_angles.append(new_angle)
@@ -53,23 +61,23 @@ func _process(delta):
 	
 	# update the needle angle
 	needle_angle = needle_angle + needle_speed * delta
+	if needle_angle > arc_end:
+		finish_minigame(false)
 	
 	queue_redraw()
 
 func _draw() -> void:
 	# outer circle
-	draw_arc(dial_center, dial_radius, arc_start, arc_end, 100, Color.WHITE, 10.0, true)
+	draw_arc(dial_center, dial_radius, arc_start, arc_end, 100, main_arc_col, 10.0, true)
 	
 	# success zone
 	for angle in target_angles:
 		var start_angle = angle - target_width / 2.0
 		var end_angle = angle + target_width / 2.0
-		draw_arc(dial_center, dial_radius, start_angle, end_angle, 50, Color.GREEN, 12.0, true)
+		draw_arc(dial_center, dial_radius, start_angle, end_angle, 50, target_col, 12.0, true)
 	
 	# Calculate the needle endpoint
 	var needle_end = dial_center + Vector2(cos(needle_angle), sin(needle_angle)) * dial_radius
-	if needle_angle > arc_end:
-		finish_minigame(false)
 	
 	# Draw the needle
 	draw_line(dial_center, needle_end, Color.RED, 4.0, true)
@@ -98,5 +106,15 @@ func check_skill():
 
 func finish_minigame(success):
 	running = false
-	dial_completed.emit(success)
-	self.visible = false
+	if success:
+		main_arc_col = Color.GREEN
+		queue_redraw()
+		await get_tree().create_timer(0.25).timeout
+		dial_completed.emit(true)
+		self.visible = false
+	else:
+		main_arc_col = Color.RED
+		queue_redraw()
+		await get_tree().create_timer(1.0).timeout
+		dial_completed.emit(false)
+		self.visible = false
