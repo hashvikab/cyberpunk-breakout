@@ -1,0 +1,43 @@
+[gd_scene format=4 uid="uid://b28axjsp2re7p"]
+
+[ext_resource type="Texture2D" uid="uid://dbrrld2odqolv" path="res://sprites/floor.png" id="1_63y5i"]
+[ext_resource type="Texture2D" uid="uid://sahwh1htbxin" path="res://sprites/door.png" id="2_fjgyc"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_71s7j"]
+texture = ExtResource("1_63y5i")
+texture_region_size = Vector2i(16, 32)
+0:0/size_in_atlas = Vector2i(2, 1)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wuu3n"]
+texture = ExtResource("2_fjgyc")
+texture_region_size = Vector2i(32, 16)
+0:0/size_in_atlas = Vector2i(2, 5)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_10ol5"]
+tile_shape = 1
+tile_size = Vector2i(32, 16)
+sources/0 = SubResource("TileSetAtlasSource_71s7j")
+sources/1 = SubResource("TileSetAtlasSource_wuu3n")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_atdjv"]
+texture = ExtResource("2_fjgyc")
+0:0/size_in_atlas = Vector2i(3, 5)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_3a7fv"]
+tile_shape = 1
+sources/0 = SubResource("TileSetAtlasSource_atdjv")
+
+[node name="Node2D" type="Node2D" unique_id=1577636570]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=351844134]
+y_sort_enabled = true
+tile_map_data = PackedByteArray("AAACAAEAAAAAAAAAAAACAAIAAAAAAAAAAAABAAMAAAAAAAAAAAACAAQAAAAAAAAAAAABAAUAAAAAAAAAAAABAAQAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAgAAAAAAAAAAAD//wcAAAAAAAAAAAABAAYAAAAAAAAAAAACAAMAAAAAAAAAAAADAAIAAAAAAAAAAAADAAMAAAAAAAAAAAADAAQAAAAAAAAAAAACAAUAAAAAAAAAAAACAAYAAAAAAAAAAAABAAcAAAAAAAAAAAABAAgAAAAAAAAAAAABAAkAAAAAAAAAAAABAAoAAAAAAAAAAAAAAAkAAAAAAAAAAAACAAgAAAAAAAAAAAACAAcAAAAAAAAAAAADAAYAAAAAAAAAAAAEAAQAAAAAAAAAAAADAAUAAAAAAAAAAAAEAAUAAAAAAAAAAAAEAAYAAAAAAAAAAAADAAcAAAAAAAAAAAADAAgAAAAAAAAAAAACAAkAAAAAAAAAAAACAAoAAAAAAAAAAAACAAsAAAAAAAAAAAACAAwAAAAAAAAAAAABAAsAAAAAAAAAAAADAAoAAAAAAAAAAAADAAkAAAAAAAAAAAAEAAgAAAAAAAAAAAAEAAcAAAAAAAAAAAAFAAYAAAAAAAAAAAAFAAcAAAAAAAAAAAAFAAgAAAAAAAAAAAAEAAkAAAAAAAAAAAAEAAoAAAAAAAAAAAADAAsAAAAAAAAAAAADAAwAAAAAAAAAAAACAA0AAAAAAAAAAAADAA4AAAAAAAAAAAADAA0AAAAAAAAAAAAEAAwAAAAAAAAAAAAEAAsAAAAAAAAAAAAFAAoAAAAAAAAAAAAFAAkAAAAAAAAAAAAGAAgAAAAAAAAAAAAGAAkAAAAAAAAAAAAEAA0AAAAAAAAAAAAGAAoAAAAAAAAAAAAFAAsAAAAAAAAAAAAFAAwAAAAAAAAAAAAEAA4AAAAAAAAAAAADAA8AAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_10ol5")
+
+[node name="TileMapLayer2" type="TileMapLayer" parent="." unique_id=1845289130]
+y_sort_enabled = true
+tile_map_data = PackedByteArray("AAACAAAAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_3a7fv")

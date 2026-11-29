@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://b8b0iealii8l7"]
+
+[ext_resource type="Script" uid="uid://bfronbldl7bag" path="res://scripts/patrolling_enemy.gd" id="1_nfsd3"]
+[ext_resource type="Texture2D" uid="uid://buwb47ghby0ct" path="res://sprites/icon.svg" id="2_xekol"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ttxdt"]
+radius = 63.28507
+
+[node name="patrolling_enemy" type="CharacterBody2D" unique_id=2013721931]
+script = ExtResource("1_nfsd3")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1170354865]
+rotation = 1.5707964
+texture = ExtResource("2_xekol")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1126798416]
+shape = SubResource("CircleShape2D_ttxdt")
+
+[node name="rays" type="Node2D" parent="." unique_id=266454255]
+
+[node name="RayCast2D" type="RayCast2D" parent="rays" unique_id=2037540810]

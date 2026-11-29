@@ -6,16 +6,17 @@ var is_open: bool = false:
 		is_open = value
 		_update_door_state()
 
-# Track players currently inside the interaction area (Host-only tracking)
 var players_on_side1: Array[Node2D] = []
 var players_on_side2: Array[Node2D] = []
 var minigame_running = false
 
 @export var vent_map: TileMapLayer
 
-@onready var sprite: TextureRect = $TextureRect # Or AnimatedSprite2D / AnimationPlayer
+@onready var sprite: TextureRect = $TextureRect
 @onready var pos1 = $side1.global_position
 @onready var pos2 = $side2.global_position
+
+@export_range(1, 5, 1) var level: int = 1
 
 var minigame_scene: PackedScene = preload("res://scenes/UI/vent_minigame.tscn")
 
@@ -62,6 +63,7 @@ func start_minigame(interacting_player: Node2D):
 	minigame_running = true
 	var minigame = minigame_scene.instantiate()
 	minigame.minigame_completed.connect(_on_minigame_completed)
+	minigame.level = level
 	interacting_player.get_node("player_hud").add_child(minigame)
 
 func _on_minigame_completed(success):

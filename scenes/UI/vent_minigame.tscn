@@ -18,7 +18,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_jugyv")
-level = 5
 
 [node name="vent_texture" type="TextureRect" parent="." unique_id=245544174]
 layout_mode = 1
