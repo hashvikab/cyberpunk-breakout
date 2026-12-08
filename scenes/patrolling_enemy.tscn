@@ -6,7 +6,28 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_ttxdt"]
 radius = 63.28507
 
-[node name="patrolling_enemy" type="CharacterBody2D" unique_id=2013721931]
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_nfsd3"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2ebkc"]
+radius = 500.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1bguc"]
+radius = 200.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ng4uv"]
+radius = 100.0
+
+[node name="patrolling_enemy" type="CharacterBody2D" unique_id=2013721931 groups=["Enemies"]]
+scale = Vector2(0.5, 0.5)
+collision_layer = 4
+slide_on_ceiling = false
+platform_on_leave = 2
 script = ExtResource("1_nfsd3")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1170354865]
@@ -16,6 +37,35 @@ texture = ExtResource("2_xekol")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1126798416]
 shape = SubResource("CircleShape2D_ttxdt")
 
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1998157959]
+replication_config = SubResource("SceneReplicationConfig_nfsd3")
+
 [node name="rays" type="Node2D" parent="." unique_id=266454255]
 
 [node name="RayCast2D" type="RayCast2D" parent="rays" unique_id=2037540810]
+
+[node name="detection_range" type="Area2D" parent="." unique_id=926144507]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="detection_range" unique_id=1224541707]
+shape = SubResource("CircleShape2D_2ebkc")
+
+[node name="inner_detection_range" type="Area2D" parent="." unique_id=1356567384]
+collision_mask = 2
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="inner_detection_range" unique_id=557545507]
+shape = SubResource("CircleShape2D_1bguc")
+
+[node name="attack_range" type="Area2D" parent="." unique_id=512681619]
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="attack_range" unique_id=1002800972]
+shape = SubResource("CircleShape2D_ng4uv")
+
+[connection signal="body_entered" from="detection_range" to="." method="_on_detection_range_body_entered"]
+[connection signal="body_exited" from="detection_range" to="." method="_on_detection_range_body_exited"]
+[connection signal="body_entered" from="inner_detection_range" to="." method="_on_inner_detection_range_body_entered"]
+[connection signal="body_exited" from="inner_detection_range" to="." method="_on_inner_detection_range_body_exited"]
+[connection signal="body_entered" from="attack_range" to="." method="_on_attack_range_body_entered"]
+[connection signal="body_exited" from="attack_range" to="." method="_on_attack_range_body_exited"]

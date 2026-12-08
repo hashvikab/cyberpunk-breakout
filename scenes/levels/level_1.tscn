@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://buwb47ghby0ct" path="res://sprites/icon.svg" id="2_nsrm0"]
 [ext_resource type="PackedScene" uid="uid://cvlhc1fks58aq" path="res://scenes/keycard_door.tscn" id="3_nsrm0"]
 [ext_resource type="PackedScene" uid="uid://bg8g5jfifaqkt" path="res://scenes/vent.tscn" id="4_x42e6"]
-[ext_resource type="PackedScene" uid="uid://diagaw3pqtn60" path="res://scenes/UI/player_hud.tscn" id="5_6761a"]
+[ext_resource type="PackedScene" uid="uid://b8b0iealii8l7" path="res://scenes/patrolling_enemy.tscn" id="5_6761a"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_x42e6"]
 texture = ExtResource("2_nsrm0")
@@ -54,4 +54,20 @@ position = Vector2(694, 272)
 position = Vector2(263, 742)
 vent_map = NodePath("../TEST_VENT_TILE_MAP")
 
-[node name="PlayerHUD" parent="." unique_id=2147139963 instance=ExtResource("5_6761a")]
+[node name="patrolling_enemy" parent="." unique_id=2013721931 node_paths=PackedStringArray("patrol_points") instance=ExtResource("5_6761a")]
+position = Vector2(1010, 487)
+patrol_points = NodePath("../patrol_points")
+
+[node name="patrol_points" type="Node2D" parent="." unique_id=748612842]
+
+[node name="p1" type="Marker2D" parent="patrol_points" unique_id=1659881825]
+position = Vector2(785, 457)
+
+[node name="p2" type="Marker2D" parent="patrol_points" unique_id=355853180]
+position = Vector2(1080, 407)
+
+[node name="p3" type="Marker2D" parent="patrol_points" unique_id=1199703887]
+position = Vector2(1093, 696)
+
+[node name="p4" type="Marker2D" parent="patrol_points" unique_id=1913391289]
+position = Vector2(814, 690)

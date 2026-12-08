@@ -89,7 +89,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not running:
 		return
 	
-	if event.is_action_pressed("skill_check"):
+	if event.is_action_pressed("engineer_skill_check"):
 		check_skill()
 
 func check_skill():

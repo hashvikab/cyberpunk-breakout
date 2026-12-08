@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://baa3edb05v3a2"]
+
+[ext_resource type="Script" uid="uid://b0a1sighb5tdj" path="res://scripts/player_ability_scripts/diplomat_control_area.gd" id="1_41v2j"]
+[ext_resource type="PackedScene" uid="uid://b8b0iealii8l7" path="res://scenes/patrolling_enemy.tscn" id="2_ldium"]
+
+[sub_resource type="Gradient" id="Gradient_41v2j"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_41v2j"]
+gradient = SubResource("Gradient_41v2j")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_ldium"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ttxdt"]
+gradient = SubResource("Gradient_ldium")
+width = 20
+height = 20
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2ebkc"]
+radius = 100.0
+
+[node name="diplomat_control_area" type="Node2D" unique_id=1015368141]
+script = ExtResource("1_41v2j")
+
+[node name="patrolling_enemy" parent="." unique_id=2013721931 node_paths=PackedStringArray("patrol_points") instance=ExtResource("2_ldium")]
+position = Vector2(218, -254)
+patrol_points = NodePath("../Node2D")
+
+[node name="patrolling_enemy2" parent="." unique_id=39237036 node_paths=PackedStringArray("patrol_points") instance=ExtResource("2_ldium")]
+position = Vector2(-99, 141)
+patrol_points = NodePath("../Node2D")
+
+[node name="patrolling_enemy3" parent="." unique_id=957555924 node_paths=PackedStringArray("patrol_points") instance=ExtResource("2_ldium")]
+position = Vector2(284, 173)
+patrol_points = NodePath("../Node2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=233993147]
+
+[node name="selection_circle" type="Sprite2D" parent="." unique_id=80242603]
+visible = false
+texture = SubResource("GradientTexture2D_41v2j")
+
+[node name="moving_cam" type="Node2D" parent="." unique_id=486869432]
+
+[node name="Sprite2D" type="Sprite2D" parent="moving_cam" unique_id=174512601]
+texture = SubResource("GradientTexture2D_ttxdt")
+
+[node name="Camera2D" type="Camera2D" parent="moving_cam" unique_id=88231124]
+
+[node name="Area2D" type="Area2D" parent="moving_cam" unique_id=654396453]
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="moving_cam/Area2D" unique_id=1013566034]
+shape = SubResource("CircleShape2D_2ebkc")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1734450509]
+
+[node name="Node2D" type="Node2D" parent="Node2D" unique_id=1283303596]
+position = Vector2(28, -158)
+
+[node name="Node2D2" type="Node2D" parent="Node2D" unique_id=1099697033]
+position = Vector2(341, -155)
+
+[node name="Node2D3" type="Node2D" parent="Node2D" unique_id=1594626499]
+position = Vector2(355, 72)
+
+[node name="Node2D4" type="Node2D" parent="Node2D" unique_id=398012435]
+position = Vector2(30, 99)
+
+[connection signal="body_entered" from="moving_cam/Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="moving_cam/Area2D" to="." method="_on_area_2d_body_exited"]

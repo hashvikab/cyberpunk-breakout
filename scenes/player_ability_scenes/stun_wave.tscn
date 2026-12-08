@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://blxhpp2iagqfc"]
+
+[ext_resource type="Script" uid="uid://ehrw75r0io4a" path="res://scripts/player_ability_scripts/stun_wave.gd" id="1_qvvoa"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2ebkc"]
+
+[node name="stun_wave" type="Node2D" unique_id=261284724]
+script = ExtResource("1_qvvoa")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=29507456]
+
+[node name="stun_area" type="Area2D" parent="." unique_id=424161240]
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="stun_area" unique_id=1653020091]
+shape = SubResource("CircleShape2D_2ebkc")
+
+[connection signal="body_entered" from="stun_area" to="." method="_on_stun_area_body_entered"]
