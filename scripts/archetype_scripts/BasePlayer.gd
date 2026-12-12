@@ -4,10 +4,12 @@
 class_name BasePlayer
 extends CharacterBody2D
 
+signal took_damage
+
 @onready var interaction_area: Area2D = $interaction_area
 
 var speed = 300.0
-var health = 0
+var health = 0.0
 
 func _enter_tree() -> void:
 	set_multiplayer_authority(name.to_int())
@@ -17,11 +19,10 @@ func _ready() -> void:
 		$Camera2D.enabled = true
 
 func _physics_process(_delta: float) -> void:
-	if not is_multiplayer_authority(): return
+	if not is_multiplayer_authority():
+		return
 	
 	velocity = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down") * speed
-	
-	move_and_slide()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_multiplayer_authority():
@@ -41,7 +42,9 @@ func _try_interact() -> void:
 
 func take_damage(damage):
 	health -= damage
+	took_damage.emit()
 	if health <= 0:
+		health = 0
 		death()
 
 func death():

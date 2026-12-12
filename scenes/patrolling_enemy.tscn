@@ -58,6 +58,7 @@ monitoring = false
 shape = SubResource("CircleShape2D_1bguc")
 
 [node name="attack_range" type="Area2D" parent="." unique_id=512681619]
+collision_mask = 2
 monitoring = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="attack_range" unique_id=1002800972]

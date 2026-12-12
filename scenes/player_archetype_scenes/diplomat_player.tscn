@@ -43,3 +43,4 @@ enabled = false
 shape = SubResource("CircleShape2D_t8x4c")
 
 [node name="player_hud" parent="." unique_id=2147139963 instance=ExtResource("3_gqwkh")]
+visible = false

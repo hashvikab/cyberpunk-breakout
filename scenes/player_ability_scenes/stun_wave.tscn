@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://blxhpp2iagqfc"]
 
 [ext_resource type="Script" uid="uid://ehrw75r0io4a" path="res://scripts/player_ability_scripts/stun_wave.gd" id="1_qvvoa"]
+[ext_resource type="Texture2D" uid="uid://dlnfxd0ky422x" path="res://sprites/hacker_stun_wave_placeholder.png" id="2_5gjbi"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_2ebkc"]
 
@@ -8,6 +9,8 @@
 script = ExtResource("1_qvvoa")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=29507456]
+scale = Vector2(1e-05, 1e-05)
+texture = ExtResource("2_5gjbi")
 
 [node name="stun_area" type="Area2D" parent="." unique_id=424161240]
 collision_mask = 4

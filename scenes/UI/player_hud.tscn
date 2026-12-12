@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://diagaw3pqtn60"]
 
+[ext_resource type="Script" uid="uid://debsj4x1anntu" path="res://scripts/player_hud.gd" id="1_umbc4"]
+
 [sub_resource type="Gradient" id="Gradient_vxwx5"]
 offsets = PackedFloat32Array(0)
 colors = PackedColorArray(0, 0, 0, 1)
@@ -14,7 +16,26 @@ colors = PackedColorArray(0.6857328, 3.1044335e-06, 5.7756904e-07, 1)
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_ttxdt"]
 gradient = SubResource("Gradient_umbc4")
 
+[sub_resource type="Gradient" id="Gradient_q0ngs"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2ebkc"]
+gradient = SubResource("Gradient_q0ngs")
+width = 1
+height = 1
+
+[sub_resource type="Gradient" id="Gradient_r6s25"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(0, 0, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ttxdt"]
+gradient = SubResource("Gradient_r6s25")
+width = 1
+height = 1
+
 [node name="player_hud" type="CanvasLayer" unique_id=2147139963]
+script = ExtResource("1_umbc4")
 
 [node name="healthbar" type="TextureRect" parent="." unique_id=406665921]
 anchors_preset = 2
@@ -42,3 +63,32 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(150, 15)
 texture = SubResource("GradientTexture1D_ttxdt")
+
+[node name="primary_ability_bar" type="TextureRect" parent="." unique_id=1264928285]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -155.0
+offset_bottom = 155.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_2ebkc")
+
+[node name="primary_ability_cooldown" type="TextureRect" parent="primary_ability_bar" unique_id=1826044796]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -15.0
+offset_top = -150.0
+offset_right = 15.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(15, 150)
+texture = SubResource("GradientTexture2D_ttxdt")
