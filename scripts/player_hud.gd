@@ -18,8 +18,7 @@ func _ready() -> void:
 		player_type = "Engineer"
 	elif player.is_in_group("Diplomat"):
 		player_type = "Diplomat"
-	player.took_damage.connect(update_health)
-
+	player.health_changed.connect(update_health)
 
 func _process(_delta):
 	if player_type == "Tank":

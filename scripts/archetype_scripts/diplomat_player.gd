@@ -2,7 +2,6 @@
 
 extends BasePlayer
 
-var max_health = 100.0 # initial health of the archetype
 var divert_duration = 5.0
 
 var divert_ability_cooldown = 5.0
@@ -12,7 +11,7 @@ var divert_available = true
 var divert_cam_scene = preload("res://scenes/player_ability_scenes/diplomat_control_area.tscn")
 var using_divert_ability = false
 
-func ready():
+func _ready():
 	super._ready()
 	health = max_health
 

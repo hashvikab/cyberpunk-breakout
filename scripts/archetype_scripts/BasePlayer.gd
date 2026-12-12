@@ -4,12 +4,13 @@
 class_name BasePlayer
 extends CharacterBody2D
 
-signal took_damage
+signal health_changed
 
 @onready var interaction_area: Area2D = $interaction_area
+@export var max_health = 100.0
+@export var health = 0.0
 
 var speed = 300.0
-var health = 0.0
 
 func _enter_tree() -> void:
 	set_multiplayer_authority(name.to_int())
@@ -22,6 +23,7 @@ func _physics_process(_delta: float) -> void:
 	if not is_multiplayer_authority():
 		return
 	
+	print(health)
 	velocity = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down") * speed
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -41,11 +43,34 @@ func _try_interact() -> void:
 			area.get_parent().interact(self)
 
 func take_damage(damage):
-	health -= damage
-	took_damage.emit()
+	change_health(-1 * damage)
 	if health <= 0:
 		health = 0
 		death()
 
 func death():
 	pass
+
+@rpc("any_peer", "reliable")
+func request_health_change(amount: int):
+	if not multiplayer.is_server():
+		return
+	
+	var sender = multiplayer.get_remote_sender_id()
+	if sender != get_multiplayer_authority():
+		return
+	
+	change_health(amount)
+
+@rpc("any_peer", "call_remote", "reliable")
+func sync_health(new_health: int):
+	health = new_health
+	health_changed.emit()
+
+func change_health(amount: int):
+	if not multiplayer.is_server():
+		return
+	
+	health = clampi(health + amount, 0, max_health)
+	health_changed.emit()
+	sync_health.rpc_id(get_multiplayer_authority(), health)

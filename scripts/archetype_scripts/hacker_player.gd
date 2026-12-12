@@ -2,8 +2,6 @@
 
 extends BasePlayer
 
-var max_health = 100.0
-
 var stun_ability_cooldown = 5.0
 var stun_ability_cooldown_timer = 0.0
 var stun_ability_available = true
@@ -14,7 +12,6 @@ var enemy_stun_time = 2.0
 func _ready():
 	super._ready()
 	health = max_health
-	take_damage(0)
 
 func _physics_process(delta):
 	super._physics_process(delta)

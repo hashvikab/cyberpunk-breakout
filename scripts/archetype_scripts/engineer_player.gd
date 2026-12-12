@@ -2,9 +2,7 @@
 
 extends BasePlayer
 
-var max_health = 100.0 # initial health of the archetype
-
-func ready():
+func _ready():
 	super._ready()
 	health = max_health
 
