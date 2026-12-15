@@ -16,12 +16,12 @@ colors = PackedColorArray(0.6857328, 3.1044335e-06, 5.7756904e-07, 1)
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_ttxdt"]
 gradient = SubResource("Gradient_umbc4")
 
-[sub_resource type="Gradient" id="Gradient_q0ngs"]
+[sub_resource type="Gradient" id="Gradient_xffaj"]
 offsets = PackedFloat32Array(1)
 colors = PackedColorArray(0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_2ebkc"]
-gradient = SubResource("Gradient_q0ngs")
+gradient = SubResource("Gradient_xffaj")
 width = 1
 height = 1
 
@@ -31,6 +31,15 @@ colors = PackedColorArray(0, 0, 1, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_ttxdt"]
 gradient = SubResource("Gradient_r6s25")
+width = 1
+height = 1
+
+[sub_resource type="Gradient" id="Gradient_q0ngs"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(0, 0, 0, 0.44313726)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_fdwu4"]
+gradient = SubResource("Gradient_q0ngs")
 width = 1
 height = 1
 
@@ -92,3 +101,96 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(15, 150)
 texture = SubResource("GradientTexture2D_ttxdt")
+
+[node name="engineer_levels" type="Control" parent="primary_ability_bar" unique_id=34809248]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="engineer_levels1" type="TextureRect" parent="primary_ability_bar/engineer_levels" unique_id=148883248]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -115.0
+offset_bottom = -111.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_fdwu4")
+
+[node name="engineer_levels2" type="TextureRect" parent="primary_ability_bar/engineer_levels" unique_id=1150776167]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -75.0
+offset_bottom = -71.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_fdwu4")
+
+[node name="engineer_levels3" type="TextureRect" parent="primary_ability_bar/engineer_levels" unique_id=555151676]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -39.0
+offset_bottom = -35.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_fdwu4")
+
+[node name="engineer_levels4" type="TextureRect" parent="primary_ability_bar/engineer_levels" unique_id=653722280]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = 35.0
+offset_bottom = 39.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_fdwu4")
+
+[node name="engineer_levels5" type="TextureRect" parent="primary_ability_bar/engineer_levels" unique_id=1729017971]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = 71.0
+offset_bottom = 75.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_fdwu4")
+
+[node name="engineer_levels6" type="TextureRect" parent="primary_ability_bar/engineer_levels" unique_id=498615746]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = 109.0
+offset_bottom = 113.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_fdwu4")
