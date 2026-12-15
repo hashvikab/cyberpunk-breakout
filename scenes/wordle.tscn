@@ -1,0 +1,474 @@
+[gd_scene format=3 uid="uid://daehsoecf7d35"]
+
+[ext_resource type="Script" uid="uid://c7se3mmdtrpuk" path="res://scenes/wordle.gd" id="1_31pkf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w48rw"]
+
+[node name="Control" type="Control" unique_id=1967915625]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_31pkf")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1644347460]
+layout_mode = 0
+offset_right = 1156.0
+offset_bottom = 657.0
+color = Color(0.33087128, 0.37133625, 0.67409134, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=744936342]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1003357791]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1353732398]
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "ENTER THE CODE
+"
+horizontal_alignment = 1
+
+[node name="BoardGrid" type="GridContainer" parent="CenterContainer/VBoxContainer" unique_id=158848817]
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 5
+
+[node name="Tile_0_0" type="Panel" parent="CenterContainer/VBoxContainer/BoardGrid" unique_id=1800971078]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_w48rw")
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/BoardGrid/Tile_0_0" unique_id=113362655]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+text = "LETTER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tile_0_1" type="Panel" parent="CenterContainer/VBoxContainer/BoardGrid" unique_id=1040476136]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_w48rw")
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/BoardGrid/Tile_0_1" unique_id=2018347821]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+text = "LETTER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tile_0_2" type="Panel" parent="CenterContainer/VBoxContainer/BoardGrid" unique_id=953123405]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_w48rw")
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/BoardGrid/Tile_0_2" unique_id=875788753]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+text = "LETTER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tile_0_3" type="Panel" parent="CenterContainer/VBoxContainer/BoardGrid" unique_id=1518327563]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_w48rw")
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/BoardGrid/Tile_0_3" unique_id=1145504602]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+text = "LETTER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tile_0_4" type="Panel" parent="CenterContainer/VBoxContainer/BoardGrid" unique_id=1215227613]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_w48rw")
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/BoardGrid/Tile_0_4" unique_id=1074295267]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+text = "LETTER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tile_0_5" type="Panel" parent="CenterContainer/VBoxContainer/BoardGrid" unique_id=369184304]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_w48rw")
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/BoardGrid/Tile_0_5" unique_id=1318833270]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+text = "LETTER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tile_0_6" type="Panel" parent="CenterContainer/VBoxContainer/BoardGrid" unique_id=638879669]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_w48rw")
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/BoardGrid/Tile_0_6" unique_id=293685470]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+text = "LETTER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tile_0_7" type="Panel" parent="CenterContainer/VBoxContainer/BoardGrid" unique_id=269875019]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_w48rw")
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/BoardGrid/Tile_0_7" unique_id=505334001]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+text = "LETTER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tile_0_8" type="Panel" parent="CenterContainer/VBoxContainer/BoardGrid" unique_id=2052754748]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_w48rw")
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/BoardGrid/Tile_0_8" unique_id=1425699774]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+text = "LETTER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tile_0_9" type="Panel" parent="CenterContainer/VBoxContainer/BoardGrid" unique_id=1521889009]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_w48rw")
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/BoardGrid/Tile_0_9" unique_id=1537854479]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+text = "LETTER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tile_0_10" type="Panel" parent="CenterContainer/VBoxContainer/BoardGrid" unique_id=307160613]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_w48rw")
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/BoardGrid/Tile_0_10" unique_id=100170766]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+text = "LETTER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tile_0_11" type="Panel" parent="CenterContainer/VBoxContainer/BoardGrid" unique_id=1653297328]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_w48rw")
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/BoardGrid/Tile_0_11" unique_id=1437470443]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+text = "LETTER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tile_0_12" type="Panel" parent="CenterContainer/VBoxContainer/BoardGrid" unique_id=738366322]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_w48rw")
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/BoardGrid/Tile_0_12" unique_id=903152849]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+text = "LETTER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tile_0_13" type="Panel" parent="CenterContainer/VBoxContainer/BoardGrid" unique_id=1915273846]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_w48rw")
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/BoardGrid/Tile_0_13" unique_id=203682137]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+text = "LETTER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tile_0_14" type="Panel" parent="CenterContainer/VBoxContainer/BoardGrid" unique_id=326758586]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_w48rw")
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/BoardGrid/Tile_0_14" unique_id=449399093]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+text = "LETTER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tile_0_15" type="Panel" parent="CenterContainer/VBoxContainer/BoardGrid" unique_id=1535065236]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_w48rw")
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/BoardGrid/Tile_0_15" unique_id=154202844]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+text = "LETTER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tile_0_16" type="Panel" parent="CenterContainer/VBoxContainer/BoardGrid" unique_id=88203573]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_w48rw")
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/BoardGrid/Tile_0_16" unique_id=631594881]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+text = "LETTER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tile_0_17" type="Panel" parent="CenterContainer/VBoxContainer/BoardGrid" unique_id=817900822]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_w48rw")
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/BoardGrid/Tile_0_17" unique_id=1804103044]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+text = "LETTER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tile_0_18" type="Panel" parent="CenterContainer/VBoxContainer/BoardGrid" unique_id=1070470074]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_w48rw")
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/BoardGrid/Tile_0_18" unique_id=779374565]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+text = "LETTER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tile_0_19" type="Panel" parent="CenterContainer/VBoxContainer/BoardGrid" unique_id=1473410091]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_w48rw")
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/BoardGrid/Tile_0_19" unique_id=696692594]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+text = "LETTER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tile_0_20" type="Panel" parent="CenterContainer/VBoxContainer/BoardGrid" unique_id=1766614661]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_w48rw")
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/BoardGrid/Tile_0_20" unique_id=1867960450]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+text = "LETTER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tile_0_21" type="Panel" parent="CenterContainer/VBoxContainer/BoardGrid" unique_id=578097689]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_w48rw")
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/BoardGrid/Tile_0_21" unique_id=148495936]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+text = "LETTER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tile_0_22" type="Panel" parent="CenterContainer/VBoxContainer/BoardGrid" unique_id=739926672]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_w48rw")
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/BoardGrid/Tile_0_22" unique_id=1363620409]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+text = "LETTER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tile_0_23" type="Panel" parent="CenterContainer/VBoxContainer/BoardGrid" unique_id=1705666292]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_w48rw")
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/BoardGrid/Tile_0_23" unique_id=898633237]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+text = "LETTER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tile_0_24" type="Panel" parent="CenterContainer/VBoxContainer/BoardGrid" unique_id=2116652965]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_w48rw")
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/BoardGrid/Tile_0_24" unique_id=1132301992]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+text = "LETTER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tile_0_25" type="Panel" parent="CenterContainer/VBoxContainer/BoardGrid" unique_id=1994308096]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_w48rw")
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/BoardGrid/Tile_0_25" unique_id=302926777]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+text = "LETTER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tile_0_26" type="Panel" parent="CenterContainer/VBoxContainer/BoardGrid" unique_id=606382317]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_w48rw")
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/BoardGrid/Tile_0_26" unique_id=415923815]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+text = "LETTER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tile_0_27" type="Panel" parent="CenterContainer/VBoxContainer/BoardGrid" unique_id=124831353]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_w48rw")
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/BoardGrid/Tile_0_27" unique_id=670156687]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+text = "LETTER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tile_0_28" type="Panel" parent="CenterContainer/VBoxContainer/BoardGrid" unique_id=437035488]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_w48rw")
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/BoardGrid/Tile_0_28" unique_id=1633240033]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+text = "LETTER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tile_0_29" type="Panel" parent="CenterContainer/VBoxContainer/BoardGrid" unique_id=1420402376]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_w48rw")
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/BoardGrid/Tile_0_29" unique_id=1799522367]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+text = "LETTER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StatusLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1695489364]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=749807728]
+layout_mode = 2
+text = "RESET CODE
+"
