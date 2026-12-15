@@ -18,7 +18,11 @@ properties/1/replication_mode = 1
 [sub_resource type="CircleShape2D" id="CircleShape2D_68euf"]
 radius = 66.37017
 
-[node name="tank_player" type="CharacterBody2D" unique_id=2055323748 groups=["Players"]]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ttxdt"]
+radius = 50.0
+height = 150.0
+
+[node name="tank_player" type="CharacterBody2D" unique_id=2055323748 groups=["Players", "Tank"]]
 collision_layer = 2
 slide_on_ceiling = false
 platform_on_leave = 2
@@ -36,11 +40,19 @@ replication_config = SubResource("SceneReplicationConfig_dqkch")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=453075535]
 enabled = false
-zoom = Vector2(0.2, 0.2)
 
 [node name="interaction_area" type="Area2D" parent="." unique_id=414781255]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="interaction_area" unique_id=713940821]
 shape = SubResource("CircleShape2D_68euf")
+
+[node name="Attack_hitbox" type="Area2D" parent="." unique_id=199170236]
+position = Vector2(53, 0)
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Attack_hitbox" unique_id=1433842281]
+position = Vector2(54, 0)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_ttxdt")
 
 [node name="player_hud" parent="." unique_id=2147139963 instance=ExtResource("3_kdeeb")]

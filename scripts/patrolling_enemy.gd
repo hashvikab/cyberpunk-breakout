@@ -12,8 +12,8 @@ var move_speed = 200
 var patrol_speed = 150
 var rotate_speed = 3
 
-var max_health = 100
-var health = 100
+var max_health = 100.0
+@export var health = 100.0
 var attack_damage = 20
 
 var attack_range = 20
@@ -64,13 +64,7 @@ func _physics_process(delta):
 	#state beheaviours
 	if current_state == State.PATROL:
 		var direction = (points[index].global_position - global_position).normalized()
-		var target_rotation = direction.angle()
-		if abs(rotation - target_rotation) > 0.05:
-			velocity = Vector2.ZERO
-			rotation = rotate_toward(rotation, target_rotation, rotate_speed * delta)
-		else:
-			rotation = target_rotation
-			velocity = direction * patrol_speed
+		velocity = direction * patrol_speed
 	
 	elif current_state == State.CHASE:
 		if !players_in_attack_range.is_empty():
@@ -86,11 +80,6 @@ func _physics_process(delta):
 		if player_in_inner_range != null:
 			target_position = player_in_inner_range.global_position
 		var direction = (target_position - global_position).normalized()
-		var target_rotation = direction.angle()
-		if abs(rotation - target_rotation) > 0.05:
-			rotation = rotate_toward(rotation, target_rotation, rotate_speed * delta)
-		else:
-			rotation = target_rotation
 		velocity = direction * move_speed
 		last_location = target_position
 	
@@ -109,12 +98,7 @@ func _physics_process(delta):
 	
 	elif current_state == State.SEARCH:
 		var direction = (last_location - global_position).normalized()
-		var target_rotation = direction.angle()
 		if global_position.distance_to(last_location) > 10:
-			if abs(rotation - target_rotation) > 0.05:
-				rotation = rotate_toward(rotation, target_rotation, rotate_speed * delta)
-			else:
-				rotation = target_rotation
 			velocity = direction * move_speed
 		else:
 			#implement random looking around for searching
@@ -130,9 +114,7 @@ func _physics_process(delta):
 			stunned = false
 	
 	elif current_state == State.DIVERTED:
-		var target_angle = force_direction.angle()
 		velocity = force_direction * patrol_speed
-		rotation = rotate_toward(rotation, target_angle, rotate_speed * delta)
 		force_duration -= delta
 		if force_duration <= 0:
 			current_state = State.PATROL
@@ -150,6 +132,21 @@ func stun(time):
 func attack():
 	for player in players_in_attack_range:
 		player.take_damage(attack_damage)
+
+@rpc("any_peer", "call_local", "reliable")
+func take_damage(damage):
+	if not multiplayer.is_server():
+		return
+	
+	health -= damage
+	print(health)
+	if health <= 0:
+		print("ded")
+		death.rpc()
+
+@rpc("authority", "call_local", "reliable")
+func death():
+	queue_free()
 
 @rpc("any_peer", "call_local", "reliable")
 func divert(direction: Vector2, duration: float):

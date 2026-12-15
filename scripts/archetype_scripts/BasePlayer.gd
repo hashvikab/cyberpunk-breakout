@@ -23,7 +23,6 @@ func _physics_process(_delta: float) -> void:
 	if not is_multiplayer_authority():
 		return
 	
-	print(health)
 	velocity = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down") * speed
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -51,16 +50,8 @@ func take_damage(damage):
 func death():
 	pass
 
-@rpc("any_peer", "reliable")
-func request_health_change(amount: int):
-	if not multiplayer.is_server():
-		return
-	
-	var sender = multiplayer.get_remote_sender_id()
-	if sender != get_multiplayer_authority():
-		return
-	
-	change_health(amount)
+func heal(heal_amount):
+	change_health(heal_amount)
 
 @rpc("any_peer", "call_remote", "reliable")
 func sync_health(new_health: int):
@@ -73,4 +64,4 @@ func change_health(amount: int):
 	
 	health = clampi(health + amount, 0, max_health)
 	health_changed.emit()
-	sync_health.rpc_id(get_multiplayer_authority(), health)
+	rpc("sync_health", health)
