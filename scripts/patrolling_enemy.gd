@@ -138,6 +138,7 @@ func take_damage(damage):
 	if not multiplayer.is_server():
 		return
 	
+	stun(0.25)
 	health -= damage
 	print(health)
 	if health <= 0:

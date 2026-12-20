@@ -7,8 +7,24 @@ extends CharacterBody2D
 signal health_changed
 
 @onready var interaction_area: Area2D = $interaction_area
+@onready var animator = $AnimatedSprite2D
+
 @export var max_health = 100.0
 @export var health = 0.0
+
+@export var direction: Vector2 = Vector2.ZERO
+
+var walk_animations = {
+	Vector2(1, 0): "left_walk",
+	Vector2(-1, 0): "left_walk",
+	Vector2(0, -1): "up_walk",
+	Vector2(0, 1): "down_walk",
+	# diagonals...
+	Vector2(1, 1): "down_left_walk",
+	Vector2(-1, 1): "down_left_walk",
+	Vector2(1, -1): "up_left_walk",
+	Vector2(-1, -1): "up_left_walk"
+}
 
 var speed = 300.0
 
@@ -20,10 +36,25 @@ func _ready() -> void:
 		$Camera2D.enabled = true
 
 func _physics_process(_delta: float) -> void:
+	if direction != Vector2.ZERO:
+		var animation_name = walk_animations[direction]
+		if animator.animation != animation_name or not animator.is_playing():
+			animator.play(animation_name)
+		if direction.x == 1:
+			if animator.scale.x != -2:
+				animator.scale.x = -2
+		elif animator.scale.x != 2:
+			animator.scale.x = 2
+	else:
+		animator.pause()
+	
 	if not is_multiplayer_authority():
 		return
 	
-	velocity = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down") * speed
+	var input = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down").round()
+	direction = input
+	
+	velocity =  input.normalized() * speed
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_multiplayer_authority():

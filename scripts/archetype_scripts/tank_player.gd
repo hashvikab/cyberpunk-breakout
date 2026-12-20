@@ -24,6 +24,9 @@ func _physics_process(delta):
 			attack_available = true
 			attack_cooldown_timer = 0
 	
+	if direction != Vector2.ZERO:
+		attack_hitbox.rotation = direction.angle()
+	
 	move_and_slide()
 
 func _unhandled_input(event: InputEvent) -> void:
