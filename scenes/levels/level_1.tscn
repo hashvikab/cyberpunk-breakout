@@ -13,6 +13,8 @@
 [ext_resource type="Texture2D" uid="uid://ct7v0cuw4ravl" path="res://sprites/bed1.png" id="8_mm8aj"]
 [ext_resource type="Texture2D" uid="uid://dygnx20yejok1" path="res://sprites/table.png" id="9_wtwp4"]
 [ext_resource type="Texture2D" uid="uid://rstanyvyjf2g" path="res://sprites/chair.png" id="10_iwr0g"]
+[ext_resource type="Script" uid="uid://bsfw3velm8fq6" path="res://scenes/levels/circles_minigame.gd" id="14_wtwp4"]
+[ext_resource type="Script" uid="uid://dk81rwt0g1r30" path="res://scenes/levels/game_arena.gd" id="15_iwr0g"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bahl2"]
 texture = ExtResource("2_excbq")
@@ -252,3 +254,17 @@ position = Vector2(1093, 696)
 
 [node name="p4" type="Marker2D" parent="patrol_points" unique_id=1913391289]
 position = Vector2(814, 690)
+
+[node name="Circles minigame" type="Node2D" parent="." unique_id=390768023]
+script = ExtResource("14_wtwp4")
+
+[node name="Game Arena" type="Node2D" parent="Circles minigame" unique_id=1143839944]
+script = ExtResource("15_iwr0g")
+
+[node name="Feedback Label" type="Label" parent="Circles minigame" unique_id=907786207]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Score Label" type="Label" parent="Circles minigame" unique_id=970381453]
+offset_right = 40.0
+offset_bottom = 23.0
