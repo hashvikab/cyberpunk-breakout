@@ -1,6 +1,6 @@
 extends Node2D
 
-@export var detection_radius = 200
+@export var detection_radius = 800
 @export var speed = 400
 
 @onready var moving_cam = $moving_cam
@@ -17,10 +17,17 @@ var duration = 5.0
 func _ready() -> void:
 	$moving_cam/Camera2D.make_current()
 
+func _draw():
+	draw_arc(Vector2.ZERO, detection_radius, 0, TAU, 64, Color("#A78BFA", 0.5), 6.0)
+
 func _physics_process(delta):
 	if not locked:
 		var input_direction = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
-		moving_cam.position += input_direction * speed * delta
+		var new_position = moving_cam.global_position + input_direction * speed * delta
+		var offset = new_position - global_position
+		if offset.length() > detection_radius:
+			offset = offset.normalized() * detection_radius
+		moving_cam.global_position = global_position + offset
 	
 	if index >= enemies.size():
 		index = 0
@@ -38,6 +45,9 @@ func _physics_process(delta):
 		selection_circle.global_position = selected_enemy.global_position
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("diplomat_divert_cancel"):
+		ability_end("cancel")
+	
 	if event.is_action_pressed("diplomat_enemy_select"):
 		if locked:
 			locked = false
@@ -51,10 +61,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		print(direction)
 		if direction != Vector2.ZERO:
 			selected_enemy.rpc("divert", direction, duration)
-			ability_end()
+			ability_end("divert")
 
-func ability_end():
-	diplomat.divert_ability_end()
+func ability_end(type):
+	diplomat.divert_ability_end(type)
 	self.queue_free()
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
@@ -64,3 +74,6 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 func _on_area_2d_body_exited(body: Node2D) -> void:
 	if body.is_in_group("Enemies"):
 		enemies.erase(body)
+
+func _on_button_pressed() -> void:
+	$instructions/how_to_use.visible = not $instructions/how_to_use.visible

@@ -18,7 +18,7 @@ var minigame_running = false
 
 @export_range(1, 5, 1) var level: int = 1
 
-var minigame_scene: PackedScene = preload("res://scenes/UI/vent_minigame.tscn")
+var minigame_scene: PackedScene = preload("res://scenes/minigames/vent_minigame.tscn")
 
 func _on_side_1_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Players"):
@@ -65,9 +65,11 @@ func start_minigame(interacting_player: Node2D):
 	minigame.minigame_completed.connect(_on_minigame_completed)
 	minigame.level = level
 	interacting_player.get_node("player_hud").add_child(minigame)
+	interacting_player.vent_minigame_playing = true
 
 func _on_minigame_completed(success):
 	minigame_running = false
+	get_tree().get_first_node_in_group("Engineer").vent_minigame_playing = false
 	if success:
 		rpc("open_requested")
 

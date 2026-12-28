@@ -13,8 +13,8 @@ extends Node2D
 
 # References to nodes inside the level scene tree
 # (Every level scene using this script MUST have nodes with these exact names)
-@onready var players_container: Node2D = $players
-@onready var spawns: Node2D = $spawn_points
+@onready var players_container: Node2D = $y_sorting/players
+@onready var spawns: Node2D = $player_spawn_points
 @onready var spawner: MultiplayerSpawner = $MultiplayerSpawner
 
 var spawn_points: Array[Node] = []
@@ -28,7 +28,7 @@ func _ready():
 	# only the Host/Server executes the spawn order
 	if multiplayer.is_server():
 		# Wait 0.2 seconds to guarantee all connected clients finish loading this level scene
-		await get_tree().create_timer(0.2).timeout
+		await get_tree().create_timer(0.2, false).timeout
 		spawn_players()
 
 # CUSTOM SPAWN FUNCTION

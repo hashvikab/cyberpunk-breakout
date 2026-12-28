@@ -12,6 +12,7 @@ var attack_cooldown_timer = 0.0
 func _ready():
 	super._ready()
 	health = max_health
+	player_type = "Tank"
 
 func _physics_process(delta):
 	super._physics_process(delta)

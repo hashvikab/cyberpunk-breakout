@@ -6,6 +6,9 @@ extends CharacterBody2D
 
 signal health_changed
 
+var game_over_scene = preload("res://scenes/UI/game_over_scene.tscn")
+var player_type: String
+
 @onready var interaction_area: Area2D = $interaction_area
 @onready var animator = $AnimatedSprite2D
 
@@ -37,14 +40,14 @@ func _ready() -> void:
 
 func _physics_process(_delta: float) -> void:
 	if direction != Vector2.ZERO:
-		var animation_name = walk_animations[direction]
-		if animator.animation != animation_name or not animator.is_playing():
-			animator.play(animation_name)
+		var walk_animation = walk_animations[direction]
+		if animator.animation != walk_animation or not animator.is_playing():
+			animator.play(walk_animation)
 		if direction.x == 1:
-			if animator.scale.x != -2:
-				animator.scale.x = -2
-		elif animator.scale.x != 2:
-			animator.scale.x = 2
+			if animator.flip_h != true:
+				animator.flip_h = true
+		elif animator.flip_h != false:
+			animator.flip_h = false
 	else:
 		animator.pause()
 	
@@ -79,7 +82,19 @@ func take_damage(damage):
 		death()
 
 func death():
-	pass
+	show_game_over.rpc(player_type)
+
+@rpc("any_peer", "call_local", "reliable")
+func show_game_over(dead_player):
+	var root = get_tree().root
+	if root.has_node("GameOver"):
+		return
+	
+	var screen := game_over_scene.instantiate()
+	screen.name = "GameOver"
+	root.add_child(screen)
+	screen.set_dead_player(dead_player)
+	get_tree().paused = true
 
 func heal(heal_amount):
 	change_health(heal_amount)

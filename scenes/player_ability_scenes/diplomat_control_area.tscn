@@ -23,6 +23,17 @@ height = 20
 [sub_resource type="CircleShape2D" id="CircleShape2D_2ebkc"]
 radius = 100.0
 
+[sub_resource type="Gradient" id="Gradient_nm40s"]
+offsets = PackedFloat32Array(0.5364583)
+colors = PackedColorArray(0.3515629, 0.3515629, 0.35156286, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_1bguc"]
+gradient = SubResource("Gradient_nm40s")
+
+[sub_resource type="LabelSettings" id="LabelSettings_ng4uv"]
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+
 [node name="diplomat_control_area" type="Node2D" unique_id=1015368141]
 script = ExtResource("1_41v2j")
 
@@ -46,5 +57,54 @@ collision_mask = 4
 [node name="CollisionShape2D" type="CollisionShape2D" parent="moving_cam/Area2D" unique_id=1013566034]
 shape = SubResource("CircleShape2D_2ebkc")
 
+[node name="instructions" type="CanvasLayer" parent="." unique_id=496875609]
+
+[node name="how_to_use" type="TextureRect" parent="instructions" unique_id=360473686]
+visible = false
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -592.0
+offset_right = -32.0
+offset_bottom = 200.0
+grow_horizontal = 0
+texture = SubResource("GradientTexture2D_1bguc")
+
+[node name="text" type="Label" parent="instructions/how_to_use" unique_id=1269291025]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -272.0
+offset_top = -89.5
+offset_right = 272.0
+offset_bottom = 89.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "HOW TO USE
+Use WASD or arrows to move around
+Select a nearby enemy using Q
+If 2 enemies are nearby, use space to select among them
+After selecting an enemy, press WASD or arrows to select the direction
+This will make the enemy move in the selected direction
+You can only divert enemies which are patrolling"
+label_settings = SubResource("LabelSettings_ng4uv")
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="instructions" unique_id=764360823]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -231.0
+offset_right = -31.0
+offset_bottom = 31.0
+grow_horizontal = 0
+rotation = -1.5707964
+pivot_offset = Vector2(200, 0)
+text = "INSTRUCTIONS"
+
 [connection signal="body_entered" from="moving_cam/Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="moving_cam/Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="pressed" from="instructions/Button" to="." method="_on_button_pressed"]
