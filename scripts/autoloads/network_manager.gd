@@ -11,7 +11,11 @@ signal player_list_updated
 var max_players = 4
 
 var lobby = "res://scenes/lobby_room.tscn"
-var start_level = "res://scenes/levels/level_1.tscn"
+
+var current_level = 0
+var levels: Array[String] = [
+	"res://scenes/levels/level_1.tscn"
+]
 
 func _ready():
 	multiplayer.peer_connected.connect(_on_peer_connected)
@@ -73,8 +77,8 @@ func sync_player_list(new_players_dict: Dictionary):
 	player_list_updated.emit()
 
 @rpc("authority", "call_local", "reliable")
-func start_game():
-	get_tree().change_scene_to_file(start_level)
+func start_game(level: int):
+	get_tree().change_scene_to_file(levels[level])
 
 # Called when a player clicks "Ready"
 @rpc("any_peer", "call_local", "reliable")
@@ -170,3 +174,58 @@ func _get_local_ip() -> String:
 		if not ip.begins_with("127.") and not ip.begins_with("169.254.") and "." in ip:
 			return ip
 	return "127.0.0.1"
+
+# new stuffff
+# --- Level loading ---
+var changing_level := false
+var unloaded_peers := {}
+
+func load_level(level: int) -> void:
+	if not multiplayer.is_server() or changing_level or level >= levels.size():
+		return
+	changing_level = true
+	
+	# 1. Stop syncing, wait, then remove players
+	unpause.rpc()
+	await get_tree().create_timer(0.5).timeout
+	var container = get_tree().current_scene.get_node_or_null("y_sorting/players")
+	if container:
+		for p in container.get_children():
+			p.queue_free()
+	await get_tree().create_timer(0.5).timeout
+	
+	# 2. Everyone unloads the level, and the host waits for all of them
+	unloaded_peers.clear()
+	unload_level.rpc()
+	while not players.keys().all(func(id): return unloaded_peers.has(id)):
+		await get_tree().process_frame
+	await get_tree().create_timer(0.3).timeout
+	
+	# 3. Everyone loads the level
+	current_level = level
+	start_game.rpc(level)
+	changing_level = false
+
+@rpc("authority", "call_local", "reliable")
+func unpause() -> void:
+	var level = get_tree().current_scene
+	for area in level.find_children("*", "Area2D", true, false):
+		area.monitoring = false
+	# stop sending updates for anything this machine controls
+	for sync in level.find_children("*", "MultiplayerSynchronizer", true, false):
+		if sync.is_multiplayer_authority():
+			sync.public_visibility = false
+	get_tree().paused = false
+
+@rpc("authority", "call_local", "reliable")
+func unload_level() -> void:
+	var screen = get_tree().root.get_node_or_null("GameOver")
+	if screen:
+		screen.queue_free()
+	get_tree().unload_current_scene()
+	confirm_unloaded.rpc_id(1)
+
+@rpc("any_peer", "call_local", "reliable")
+func confirm_unloaded() -> void:
+	var id = multiplayer.get_remote_sender_id()
+	unloaded_peers[id if id != 0 else 1] = true

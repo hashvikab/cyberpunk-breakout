@@ -1,196 +1,40 @@
 [gd_scene format=3 uid="uid://diagaw3pqtn60"]
 
 [ext_resource type="Script" uid="uid://debsj4x1anntu" path="res://scripts/player_hud.gd" id="1_umbc4"]
+[ext_resource type="Texture2D" uid="uid://bb6ybi43la4wt" path="res://sprites/cyberpunk_hud_overlay.png" id="2_q0ngs"]
+[ext_resource type="Texture2D" uid="uid://buwb47ghby0ct" path="res://sprites/icon.svg" id="3_r6s25"]
 
-[sub_resource type="Gradient" id="Gradient_vxwx5"]
-offsets = PackedFloat32Array(0)
-colors = PackedColorArray(0, 0, 0, 1)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_2ebkc"]
-gradient = SubResource("Gradient_vxwx5")
-
-[sub_resource type="Gradient" id="Gradient_umbc4"]
-offsets = PackedFloat32Array(1)
-colors = PackedColorArray(0.6857328, 3.1044335e-06, 5.7756904e-07, 1)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_ttxdt"]
-gradient = SubResource("Gradient_umbc4")
-
-[sub_resource type="Gradient" id="Gradient_xffaj"]
-offsets = PackedFloat32Array(1)
-colors = PackedColorArray(0, 0, 0, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_2ebkc"]
-gradient = SubResource("Gradient_xffaj")
-width = 1
-height = 1
-
-[sub_resource type="Gradient" id="Gradient_r6s25"]
-offsets = PackedFloat32Array(1)
-colors = PackedColorArray(0, 0, 1, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_ttxdt"]
-gradient = SubResource("Gradient_r6s25")
-width = 1
-height = 1
-
-[sub_resource type="Gradient" id="Gradient_q0ngs"]
-offsets = PackedFloat32Array(1)
-colors = PackedColorArray(0, 0, 0, 0.44313726)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_fdwu4"]
-gradient = SubResource("Gradient_q0ngs")
-width = 1
-height = 1
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ebkc"]
 
 [node name="player_hud" type="CanvasLayer" unique_id=2147139963]
 script = ExtResource("1_umbc4")
+sprite_sheet = ExtResource("2_q0ngs")
 
-[node name="healthbar" type="TextureRect" parent="." unique_id=406665921]
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 40.0
-offset_top = -68.0
-offset_right = 350.0
-offset_bottom = -28.0
-grow_vertical = 0
-texture = SubResource("GradientTexture1D_2ebkc")
-
-[node name="health" type="TextureRect" parent="healthbar" unique_id=1872446097]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -150.0
-offset_top = -15.0
-offset_right = 150.0
-offset_bottom = 15.0
-grow_horizontal = 2
-grow_vertical = 2
-pivot_offset = Vector2(150, 15)
-texture = SubResource("GradientTexture1D_ttxdt")
-
-[node name="primary_ability_bar" type="TextureRect" parent="." unique_id=1264928285]
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -40.0
-offset_top = -155.0
-offset_bottom = 155.0
-grow_horizontal = 0
-grow_vertical = 2
-texture = SubResource("GradientTexture2D_2ebkc")
-
-[node name="primary_ability_cooldown" type="TextureRect" parent="primary_ability_bar" unique_id=1826044796]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -15.0
-offset_top = -150.0
-offset_right = 15.0
-offset_bottom = 150.0
-grow_horizontal = 2
-grow_vertical = 2
-pivot_offset = Vector2(15, 150)
-texture = SubResource("GradientTexture2D_ttxdt")
-
-[node name="engineer_levels" type="Control" parent="primary_ability_bar" unique_id=34809248]
-visible = false
-layout_mode = 1
+[node name="overlay" type="TextureRect" parent="." unique_id=1135354984]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+texture = SubResource("AtlasTexture_2ebkc")
 
-[node name="engineer_levels1" type="TextureRect" parent="primary_ability_bar/engineer_levels" unique_id=148883248]
-layout_mode = 1
-anchors_preset = 6
+[node name="primary_ability_icon" type="TextureRect" parent="." unique_id=1083044114]
+anchors_preset = 3
 anchor_left = 1.0
-anchor_top = 0.5
+anchor_top = 1.0
 anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -40.0
-offset_top = -115.0
-offset_bottom = -111.0
+anchor_bottom = 1.0
+offset_left = -202.0
+offset_top = -248.0
+offset_right = -102.0
+offset_bottom = -148.0
 grow_horizontal = 0
-grow_vertical = 2
-texture = SubResource("GradientTexture2D_fdwu4")
+grow_vertical = 0
+texture = ExtResource("3_r6s25")
+expand_mode = 1
 
-[node name="engineer_levels2" type="TextureRect" parent="primary_ability_bar/engineer_levels" unique_id=1150776167]
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -40.0
-offset_top = -75.0
-offset_bottom = -71.0
-grow_horizontal = 0
-grow_vertical = 2
-texture = SubResource("GradientTexture2D_fdwu4")
-
-[node name="engineer_levels3" type="TextureRect" parent="primary_ability_bar/engineer_levels" unique_id=555151676]
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -40.0
-offset_top = -39.0
-offset_bottom = -35.0
-grow_horizontal = 0
-grow_vertical = 2
-texture = SubResource("GradientTexture2D_fdwu4")
-
-[node name="engineer_levels4" type="TextureRect" parent="primary_ability_bar/engineer_levels" unique_id=653722280]
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -40.0
-offset_top = 35.0
-offset_bottom = 39.0
-grow_horizontal = 0
-grow_vertical = 2
-texture = SubResource("GradientTexture2D_fdwu4")
-
-[node name="engineer_levels5" type="TextureRect" parent="primary_ability_bar/engineer_levels" unique_id=1729017971]
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -40.0
-offset_top = 71.0
-offset_bottom = 75.0
-grow_horizontal = 0
-grow_vertical = 2
-texture = SubResource("GradientTexture2D_fdwu4")
-
-[node name="engineer_levels6" type="TextureRect" parent="primary_ability_bar/engineer_levels" unique_id=498615746]
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -40.0
-offset_top = 109.0
-offset_bottom = 113.0
-grow_horizontal = 0
-grow_vertical = 2
-texture = SubResource("GradientTexture2D_fdwu4")
+[node name="cooldown_arc" type="Control" parent="." unique_id=727009121]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0

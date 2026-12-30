@@ -2,6 +2,11 @@
 
 [ext_resource type="Script" uid="uid://cn2prph1ibsej" path="res://scripts/main_menu.gd" id="1_l6cm7"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_2ebkc"]
+font_size = 60
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
 [node name="main_menu" type="Control" unique_id=1913305980]
 layout_mode = 3
 anchors_preset = 15
@@ -41,6 +46,20 @@ max_length = 5
 [node name="client" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=684998836]
 layout_mode = 2
 text = "JOIN"
+
+[node name="Label" type="Label" parent="." unique_id=1014400615]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -337.0
+offset_top = 100.0
+offset_right = 337.0
+offset_bottom = 183.0
+grow_horizontal = 2
+text = "CYBERPUNK BREAKOUT"
+label_settings = SubResource("LabelSettings_2ebkc")
+horizontal_alignment = 1
 
 [connection signal="pressed" from="VBoxContainer/server" to="." method="_on_server_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/client" to="." method="_on_client_pressed"]

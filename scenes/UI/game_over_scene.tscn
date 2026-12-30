@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://bow5l5whf4tga"]
+
+[ext_resource type="Script" uid="uid://ddiyqa5eve5dm" path="res://scripts/game_over_scene.gd" id="1_pu7kb"]
+
+[sub_resource type="Gradient" id="Gradient_pu7kb"]
+offsets = PackedFloat32Array(0.46354166)
+colors = PackedColorArray(0.33333334, 0.33333334, 0.33333334, 0.5882353)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2ebkc"]
+gradient = SubResource("Gradient_pu7kb")
+
+[sub_resource type="LabelSettings" id="LabelSettings_2ebkc"]
+font_size = 40
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ttxdt"]
+font_size = 20
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[node name="game_over_scene" type="CanvasLayer" unique_id=524922297]
+layer = 10
+script = ExtResource("1_pu7kb")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1898272164]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_2ebkc")
+
+[node name="game_over_text" type="Label" parent="." unique_id=88637590]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 50.0
+offset_right = 20.0
+offset_bottom = 73.0
+grow_horizontal = 2
+text = "GAME OVER"
+label_settings = SubResource("LabelSettings_2ebkc")
+
+[node name="death_message" type="Label" parent="." unique_id=544085322]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -67.5
+offset_top = 150.0
+offset_right = 67.5
+offset_bottom = 178.0
+grow_horizontal = 2
+text = "Engineer Died"
+label_settings = SubResource("LabelSettings_ttxdt")
+
+[node name="play_again_button" type="Button" parent="." unique_id=1582687470]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = -148.0
+offset_right = 4.0
+offset_bottom = -140.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "PLAY AGAIN"
+
+[connection signal="pressed" from="play_again_button" to="." method="_on_play_again_button_pressed"]

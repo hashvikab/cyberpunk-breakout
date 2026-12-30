@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://daehsoecf7d35"]
 
-[ext_resource type="Script" uid="uid://c7se3mmdtrpuk" path="res://scenes/wordle.gd" id="1_31pkf"]
+[ext_resource type="Script" uid="uid://c7se3mmdtrpuk" path="res://scripts/minigame/wordle.gd" id="1_31pkf"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w48rw"]
 
@@ -14,9 +14,12 @@ grow_vertical = 2
 script = ExtResource("1_31pkf")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1644347460]
-layout_mode = 0
-offset_right = 1156.0
-offset_bottom = 657.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 color = Color(0.33087128, 0.37133625, 0.67409134, 1)
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=744936342]

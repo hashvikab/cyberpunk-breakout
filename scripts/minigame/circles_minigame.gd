@@ -1,5 +1,5 @@
 
-extends Node2D
+extends Control
 
 # -----------------------------
 # GAME SETTINGS
@@ -33,9 +33,9 @@ signal minigame_finished(unlocked: bool, final_score: int)
 # NODE REFERENCES
 # -----------------------------
 
-@onready var game_arena = $"Game Arena"
-@onready var feedback_label = $"Feedback Label"
-@onready var score_label = $"Score Label"
+@onready var game_arena = $"minigame_background/Game Arena"
+@onready var feedback_label = $"minigame_background/Feedback Label"
+@onready var score_label = $"minigame_background/Score Label"
 
 
 # -----------------------------
@@ -62,15 +62,15 @@ func _ready():
 
 	randomize()
 
-	var screen_size = get_viewport_rect().size
-
-	# Instruction screen
-	feedback_label.position = Vector2(
-		screen_size.x / 2.0 - 250,
-		screen_size.y / 2.0 - 120
-	)
-
-	feedback_label.size = Vector2(500, 240)
+	#var screen_size = get_viewport_rect().size
+#
+	## Instruction screen
+	#feedback_label.position = Vector2(
+		#screen_size.x / 2.0 - 250,
+		#screen_size.y / 2.0 - 120
+	#)
+#
+	#feedback_label.size = Vector2(500, 240)
 
 	feedback_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	feedback_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -101,7 +101,7 @@ func start_game():
 	waiting_for_next = false
 
 	feedback_label.position = Vector2(
-		get_viewport_rect().size.x / 2.0 - 150,
+		feedback_label.position.x,
 		40
 	)
 

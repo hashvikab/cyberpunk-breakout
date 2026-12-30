@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bg8g5jfifaqkt"]
 
-[ext_resource type="Script" uid="uid://dc3lxj3dt6rm2" path="res://scripts/vent.gd" id="1_cp5ku"]
+[ext_resource type="Script" uid="uid://dc3lxj3dt6rm2" path="res://scripts/minigame/vent.gd" id="1_cp5ku"]
 
 [sub_resource type="Gradient" id="Gradient_hhoh0"]
 offsets = PackedFloat32Array(1)

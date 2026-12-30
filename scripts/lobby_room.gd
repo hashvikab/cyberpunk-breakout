@@ -72,7 +72,7 @@ func _on_archetype_button_pressed(arche_id: int):
 	NetworkManager.rpc("select_archetype", arche_id)
 
 func _on_start_pressed():
-	NetworkManager.rpc("start_game")
+	NetworkManager.rpc("start_game", 0)
 
 func update_menu_buttons():
 	var local_id = multiplayer.get_unique_id()

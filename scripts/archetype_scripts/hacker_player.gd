@@ -12,6 +12,7 @@ var enemy_stun_time = 2.0
 func _ready():
 	super._ready()
 	health = max_health
+	player_type = "Hacker"
 
 func _physics_process(delta):
 	super._physics_process(delta)

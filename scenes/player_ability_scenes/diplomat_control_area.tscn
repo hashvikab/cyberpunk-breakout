@@ -1,41 +1,43 @@
 [gd_scene format=3 uid="uid://baa3edb05v3a2"]
 
 [ext_resource type="Script" uid="uid://b0a1sighb5tdj" path="res://scripts/player_ability_scripts/diplomat_control_area.gd" id="1_41v2j"]
-
-[sub_resource type="Gradient" id="Gradient_41v2j"]
-colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_41v2j"]
-gradient = SubResource("Gradient_41v2j")
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(1, 0.5)
-
-[sub_resource type="Gradient" id="Gradient_ldium"]
-offsets = PackedFloat32Array(0)
-colors = PackedColorArray(0, 0, 0, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_ttxdt"]
-gradient = SubResource("Gradient_ldium")
-width = 20
-height = 20
+[ext_resource type="Texture2D" uid="uid://cxoph84nhregj" path="res://sprites/diplomat_ability_marker.png" id="2_ldium"]
+[ext_resource type="Texture2D" uid="uid://dox2wwgt0xm0m" path="res://sprites/diplomat_enemy_marker.png" id="2_nm40s"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_2ebkc"]
 radius = 100.0
 
+[sub_resource type="Gradient" id="Gradient_nm40s"]
+offsets = PackedFloat32Array(0.5364583)
+colors = PackedColorArray(0.3515629, 0.3515629, 0.35156286, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_1bguc"]
+gradient = SubResource("Gradient_nm40s")
+
+[sub_resource type="LabelSettings" id="LabelSettings_ng4uv"]
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2ebkc"]
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
 [node name="diplomat_control_area" type="Node2D" unique_id=1015368141]
 script = ExtResource("1_41v2j")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=233993147]
-
 [node name="selection_circle" type="Sprite2D" parent="." unique_id=80242603]
-visible = false
-texture = SubResource("GradientTexture2D_41v2j")
+z_index = 5
+texture_filter = 1
+position = Vector2(181, 3)
+scale = Vector2(2, 2)
+texture = ExtResource("2_nm40s")
 
 [node name="moving_cam" type="Node2D" parent="." unique_id=486869432]
 
 [node name="Sprite2D" type="Sprite2D" parent="moving_cam" unique_id=174512601]
-texture = SubResource("GradientTexture2D_ttxdt")
+modulate = Color(1, 1, 1, 0.39215687)
+texture_filter = 1
+texture = ExtResource("2_ldium")
 
 [node name="Camera2D" type="Camera2D" parent="moving_cam" unique_id=88231124]
 zoom = Vector2(0.6, 0.6)
@@ -46,5 +48,70 @@ collision_mask = 4
 [node name="CollisionShape2D" type="CollisionShape2D" parent="moving_cam/Area2D" unique_id=1013566034]
 shape = SubResource("CircleShape2D_2ebkc")
 
+[node name="instructions" type="CanvasLayer" parent="." unique_id=496875609]
+
+[node name="how_to_use" type="TextureRect" parent="instructions" unique_id=360473686]
+visible = false
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -592.0
+offset_right = -32.0
+offset_bottom = 200.0
+grow_horizontal = 0
+texture = SubResource("GradientTexture2D_1bguc")
+
+[node name="text" type="Label" parent="instructions/how_to_use" unique_id=1269291025]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -272.0
+offset_top = -89.5
+offset_right = 272.0
+offset_bottom = 89.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "HOW TO USE
+Use WASD or arrows to move around
+Select a nearby enemy using Q
+If 2 enemies are nearby, use space to select among them
+After selecting an enemy, press WASD or arrows to select the direction
+This will make the enemy move in the selected direction
+You can only divert enemies which are patrolling"
+label_settings = SubResource("LabelSettings_ng4uv")
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="instructions" unique_id=764360823]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -231.0
+offset_right = -31.0
+offset_bottom = 31.0
+grow_horizontal = 0
+rotation = -1.5707964
+pivot_offset = Vector2(200, 0)
+text = "INSTRUCTIONS"
+
+[node name="selected_text" type="Label" parent="instructions" unique_id=1764584316]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -38.0
+offset_top = 50.0
+offset_right = 38.0
+offset_bottom = 73.0
+grow_horizontal = 2
+text = "Enemy Selected
+Use WASD or Arrows to select direction
+press SPACE to unselect enemy"
+label_settings = SubResource("LabelSettings_2ebkc")
+horizontal_alignment = 1
+
 [connection signal="body_entered" from="moving_cam/Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="moving_cam/Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="pressed" from="instructions/Button" to="." method="_on_button_pressed"]
