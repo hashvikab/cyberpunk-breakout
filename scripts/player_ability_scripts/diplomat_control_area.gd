@@ -6,6 +6,9 @@ extends Node2D
 @onready var moving_cam = $moving_cam
 @onready var selection_circle = $selection_circle
 
+var selected_texture: Texture2D = preload("res://sprites/diplomat_enemy_select.png")
+var marker_texture: Texture2D = preload("res://sprites/diplomat_enemy_marker.png")
+
 var enemies : Array[Node]
 var selected_enemy = null
 var index = 0
@@ -13,11 +16,14 @@ var locked = false
 var direction
 var diplomat
 var duration = 5.0
+var waiting_for_release = false
 
 func _ready() -> void:
 	$moving_cam/Camera2D.make_current()
+	diplomat.find_child("player_hud").visible = false
 
 func _draw():
+	draw_arc(Vector2.ZERO, detection_radius, 0, TAU, 64, Color("000000", 0.5), 12.0)
 	draw_arc(Vector2.ZERO, detection_radius, 0, TAU, 64, Color("#A78BFA", 0.5), 6.0)
 
 func _physics_process(delta):
@@ -51,20 +57,27 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("diplomat_enemy_select"):
 		if locked:
 			locked = false
+			selection_circle.texture = marker_texture
+			$instructions/selected_text.visible = false
 		index += 1
 	
 	if event.is_action_pressed("diplomat_enemy_lock") and selected_enemy != null:
 		locked = true
+		selection_circle.texture = selected_texture
+		$instructions/selected_text.visible = true
+		waiting_for_release = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down") != Vector2.ZERO
 	
 	if locked:
 		direction = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
-		print(direction)
-		if direction != Vector2.ZERO:
+		if direction == Vector2.ZERO:
+			waiting_for_release = false
+		elif not waiting_for_release:
 			selected_enemy.rpc("divert", direction, duration)
 			ability_end("divert")
 
 func ability_end(type):
 	diplomat.divert_ability_end(type)
+	diplomat.find_child("player_hud").visible = true
 	self.queue_free()
 
 func _on_area_2d_body_entered(body: Node2D) -> void:

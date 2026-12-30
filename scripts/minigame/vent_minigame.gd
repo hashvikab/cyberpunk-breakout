@@ -6,6 +6,7 @@ extends Control
 @onready var dial4 = $dial4
 
 @onready var round_label = $round_label
+@onready var instruction_label = $Instructions
 
 @export_range(1, 5, 1) var level: int = 1
 
@@ -40,7 +41,6 @@ func _ready() -> void:
 	round_label.visible = false
 	round_label.label_settings.font_color = Color.WHITE
 	round_label.label_settings.font_size = 16
-	var instruction_label = $Instructions
 	instruction_label.position.y = 200
 	await get_tree().create_timer(1.0).timeout
 	

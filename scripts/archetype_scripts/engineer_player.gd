@@ -24,6 +24,9 @@ func _physics_process(delta):
 	if vent_minigame_playing:
 		velocity = Vector2.ZERO
 		animator.pause()
+		$player_hud/overlay.modulate.a = 0.5
+	else:
+		$player_hud/overlay.modulate.a = 1.0
 	
 	if recharging and heals < max_heals:
 		heal_ability_cooldown_timer += delta
