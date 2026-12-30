@@ -1,0 +1,33 @@
+[gd_scene format=4 uid="uid://swldgdd2c1n8"]
+
+[ext_resource type="Texture2D" uid="uid://5rxg2gqw3wvo" path="res://sprites/floor.png" id="1_hbfmr"]
+[ext_resource type="Texture2D" uid="uid://8dt1i1m2x124" path="res://sprites/wall_left.png" id="2_e7gcd"]
+[ext_resource type="Script" uid="uid://dbbp4d4fk2uoi" path="res://scenes/trial_tile.gd" id="2_hbfmr"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lqpx1"]
+texture = ExtResource("1_hbfmr")
+texture_region_size = Vector2i(32, 16)
+0:0/size_in_atlas = Vector2i(1, 2)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sujld"]
+texture = ExtResource("2_e7gcd")
+texture_region_size = Vector2i(32, 16)
+0:0/size_in_atlas = Vector2i(1, 2)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, -8)
+
+[sub_resource type="TileSet" id="TileSet_w48rw"]
+tile_shape = 1
+tile_size = Vector2i(32, 16)
+sources/0 = SubResource("TileSetAtlasSource_lqpx1")
+sources/1 = SubResource("TileSetAtlasSource_sujld")
+
+[node name="Node2D" type="Node2D" unique_id=583853138]
+position = Vector2(180, 105)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1611424600]
+y_sort_enabled = true
+tile_map_data = PackedByteArray("AAD//wAAAAAAAAAAAAD//wEAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAD/////AAAAAAAAAAD+/wEAAAAAAAAAAAD//wIAAAAAAAAAAAD//wMAAAAAAAAAAAD+//7/AAAAAAAAAAD+//3/AAAAAAAAAAD///z/AAAAAAAAAAD///v/AAAAAAAAAAAAAPz/AAAAAAAAAAAAAP3/AAAAAAAAAAABAP7/AAAAAAAAAAA=")
+tile_set = SubResource("TileSet_w48rw")
+script = ExtResource("2_hbfmr")
