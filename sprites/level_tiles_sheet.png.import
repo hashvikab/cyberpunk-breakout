@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cqbccyceu8nu7"
-path="res://.godot/imported/vent_right.png-853037ab6c51aed86d9fe2c544ce1375.ctex"
+uid="uid://dyu75us3wbly2"
+path="res://.godot/imported/level_tiles_sheet.png-82e156179384e27c1f273275b7899e21.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/vent_right.png"
-dest_files=["res://.godot/imported/vent_right.png-853037ab6c51aed86d9fe2c544ce1375.ctex"]
+source_file="res://sprites/level_tiles_sheet.png"
+dest_files=["res://.godot/imported/level_tiles_sheet.png-82e156179384e27c1f273275b7899e21.ctex"]
 
 [params]
 

@@ -14,7 +14,7 @@ var lobby = "res://scenes/lobby_room.tscn"
 
 var current_level = 0
 var levels: Array[String] = [
-	"res://scenes/levels/level_1.tscn"
+	"res://scenes/levels/level_0.tscn"
 ]
 
 func _ready():
