@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://crpipp0o6mvxr"]
 
 [ext_resource type="Script" uid="uid://dy5qvqpb7c7yy" path="res://scripts/archetype_scripts/engineer_player.gd" id="1_fll3w"]
-[ext_resource type="Texture2D" uid="uid://dhwk54myg0ebc" path="res://sprites/Engineer_Sheet.png" id="2_4f54a"]
+[ext_resource type="Texture2D" uid="uid://dhwk54myg0ebc" path="res://sprites/animations/Engineer_Sheet.png" id="2_4f54a"]
 [ext_resource type="PackedScene" uid="uid://diagaw3pqtn60" path="res://scenes/UI/player_hud.tscn" id="3_4f54a"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0xhng"]

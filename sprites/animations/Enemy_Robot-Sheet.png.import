@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://k41m6up1bdon"
-path="res://.godot/imported/vent_minigame_image.png-f1a0cbaf6857deaf36c92dae6be31c78.ctex"
+uid="uid://ck1ejk6pfp0tp"
+path="res://.godot/imported/Enemy_Robot-Sheet.png-e6a1e3c9a4050141f270ce862ba6988a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/vent_minigame_image.png"
-dest_files=["res://.godot/imported/vent_minigame_image.png-f1a0cbaf6857deaf36c92dae6be31c78.ctex"]
+source_file="res://sprites/animations/Enemy_Robot-Sheet.png"
+dest_files=["res://.godot/imported/Enemy_Robot-Sheet.png-e6a1e3c9a4050141f270ce862ba6988a.ctex"]
 
 [params]
 

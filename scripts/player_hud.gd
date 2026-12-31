@@ -3,6 +3,12 @@ extends CanvasLayer
 @export var sprite_sheet: Texture2D
 var atlas_texture: AtlasTexture
 
+@export_group("Ability Icons")
+@export var tank_icon: Texture2D
+@export var hacker_icon: Texture2D
+@export var engineer_icon: Texture2D
+@export var diplomat_icon: Texture2D
+
 @onready var cooldown_arc: Control = $cooldown_arc
 @onready var primary_ability_icon = $primary_ability_icon
 @onready var player = get_parent()
@@ -39,6 +45,8 @@ func _ready():
 	
 	cooldown_arc.draw.connect(_draw_cooldown)
 	player.health_changed.connect(update_health)
+	
+	set_ability_icon()
 
 func _process(_delta: float):
 	cooldown_arc.queue_redraw()
@@ -59,6 +67,17 @@ func get_cooldown_value() -> float:
 			if not player.divert_available:
 				return player.divert_ability_cooldown_timer / player.divert_ability_cooldown
 	return 1.0
+
+func set_ability_icon():
+	match player_type:
+		"Tank":
+			primary_ability_icon.texture = tank_icon
+		"Hacker":
+			primary_ability_icon.texture = hacker_icon
+		"Engineer":
+			primary_ability_icon.texture = engineer_icon
+		"Diplomat":
+			primary_ability_icon.texture = diplomat_icon
 
 func _draw_cooldown() -> void:
 	var sections = 1

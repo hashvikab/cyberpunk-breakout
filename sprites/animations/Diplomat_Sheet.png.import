@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cvgqk0v713a1c"
-path="res://.godot/imported/coder.png-2669c6c13f3051ad502e69f362b27c76.ctex"
+uid="uid://dg6681t17uxdt"
+path="res://.godot/imported/Diplomat_Sheet.png-6204cf9a3585c15c96d97e0eadbeccb0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/coder.png"
-dest_files=["res://.godot/imported/coder.png-2669c6c13f3051ad502e69f362b27c76.ctex"]
+source_file="res://sprites/animations/Diplomat_Sheet.png"
+dest_files=["res://.godot/imported/Diplomat_Sheet.png-6204cf9a3585c15c96d97e0eadbeccb0.ctex"]
 
 [params]
 

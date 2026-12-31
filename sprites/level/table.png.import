@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://doclpgtu3hn26"
-path="res://.godot/imported/Hacker_Sheet.png-1d20d556dcde1e4b185b57507cc0523b.ctex"
+uid="uid://dygnx20yejok1"
+path="res://.godot/imported/table.png-460418fce7da69663caaf3d4d542d69d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/Hacker_Sheet.png"
-dest_files=["res://.godot/imported/Hacker_Sheet.png-1d20d556dcde1e4b185b57507cc0523b.ctex"]
+source_file="res://sprites/level/table.png"
+dest_files=["res://.godot/imported/table.png-460418fce7da69663caaf3d4d542d69d.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dlnfxd0ky422x"
-path="res://.godot/imported/hacker_stun_wave_placeholder.png-aaf11b1199eb71d3c9a83357fdab6d53.ctex"
+uid="uid://dyu75us3wbly2"
+path="res://.godot/imported/level_tiles_sheet.png-a3d12776acf63a2d56e56c2cabb5d350.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/hacker_stun_wave_placeholder.png"
-dest_files=["res://.godot/imported/hacker_stun_wave_placeholder.png-aaf11b1199eb71d3c9a83357fdab6d53.ctex"]
+source_file="res://sprites/level/level_tiles_sheet.png"
+dest_files=["res://.godot/imported/level_tiles_sheet.png-a3d12776acf63a2d56e56c2cabb5d350.ctex"]
 
 [params]
 

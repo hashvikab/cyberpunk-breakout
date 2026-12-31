@@ -6,8 +6,8 @@ extends Node2D
 @onready var moving_cam = $moving_cam
 @onready var selection_circle = $selection_circle
 
-var selected_texture: Texture2D = preload("res://sprites/diplomat_enemy_select.png")
-var marker_texture: Texture2D = preload("res://sprites/diplomat_enemy_marker.png")
+@export var selected_texture: Texture2D
+@export var marker_texture: Texture2D
 
 var enemies : Array[Node]
 var selected_enemy = null

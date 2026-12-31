@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c73f440ly6cyc"]
 
 [ext_resource type="Script" uid="uid://cy8a076sg1j7d" path="res://scripts/archetype_scripts/tank_player.gd" id="1_68euf"]
-[ext_resource type="Texture2D" uid="uid://6u8jub5d5akl" path="res://sprites/Tank_Sheet.png" id="2_kdeeb"]
+[ext_resource type="Texture2D" uid="uid://6u8jub5d5akl" path="res://sprites/animations/Tank_Sheet.png" id="2_kdeeb"]
 [ext_resource type="PackedScene" uid="uid://diagaw3pqtn60" path="res://scenes/UI/player_hud.tscn" id="3_kdeeb"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_74ow2"]

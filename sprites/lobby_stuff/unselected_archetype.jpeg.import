@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cq13kprwwgjym"
-path="res://.godot/imported/placeholder_diplomat.png-06b4fb7b5a59920da097e3883d95dfaf.ctex"
+uid="uid://du7dou4qwixkc"
+path="res://.godot/imported/unselected_archetype.jpeg-c98e24c59284e5a45794d8c4a319f245.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/placeholder_diplomat.png"
-dest_files=["res://.godot/imported/placeholder_diplomat.png-06b4fb7b5a59920da097e3883d95dfaf.ctex"]
+source_file="res://sprites/lobby_stuff/unselected_archetype.jpeg"
+dest_files=["res://.godot/imported/unselected_archetype.jpeg-c98e24c59284e5a45794d8c4a319f245.ctex"]
 
 [params]
 

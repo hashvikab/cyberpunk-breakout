@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dygnx20yejok1"
-path="res://.godot/imported/table.png-323cb18db94fde5a97f77a2a1125a74a.ctex"
+uid="uid://bb4h3nnqipds0"
+path="res://.godot/imported/16x32 Idle-Sheet.png-77bc23b870c1339eb9019dbabc8cf505.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/table.png"
-dest_files=["res://.godot/imported/table.png-323cb18db94fde5a97f77a2a1125a74a.ctex"]
+source_file="res://sprites/animations/16x32 Idle-Sheet.png"
+dest_files=["res://.godot/imported/16x32 Idle-Sheet.png-77bc23b870c1339eb9019dbabc8cf505.ctex"]
 
 [params]
 

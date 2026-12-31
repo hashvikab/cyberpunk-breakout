@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dg6681t17uxdt"
-path="res://.godot/imported/Diplomat_Sheet.png-f938b1554f503d8cc2666f83f82126df.ctex"
+uid="uid://ct7v0cuw4ravl"
+path="res://.godot/imported/bed1.png-3564e3425c7f0775cb2dc2a78fcb1ecf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/Diplomat_Sheet.png"
-dest_files=["res://.godot/imported/Diplomat_Sheet.png-f938b1554f503d8cc2666f83f82126df.ctex"]
+source_file="res://sprites/level/bed1.png"
+dest_files=["res://.godot/imported/bed1.png-3564e3425c7f0775cb2dc2a78fcb1ecf.ctex"]
 
 [params]
 

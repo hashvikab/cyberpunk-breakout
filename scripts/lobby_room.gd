@@ -10,13 +10,20 @@ extends Control
 # icon for the current player
 @onready var current_acrhe_icon : TextureRect = $player_details_panel/icon
 
-#array of icons [default, tank, hacker, medic, diplomat]
-var archetype_icons = [
-	"res://sprites/icon.svg",
-	"res://sprites/placeholder_tank.png",
-	"res://sprites/placeholder_hacker.png",
-	"res://sprites/placeholder_engineer.png",
-	"res://sprites/placeholder_diplomat.png"
+@export_group("Archetype Icons")
+@export var default_icon: Texture2D
+@export var tank_icon: Texture2D
+@export var hacker_icon: Texture2D
+@export var engineer_icon: Texture2D
+@export var diplomat_icon: Texture2D
+
+# order matters: the index is the archetype number (0-4)
+@onready var archetype_icons: Array[Texture2D] = [
+	default_icon,
+	tank_icon,
+	hacker_icon,
+	engineer_icon,
+	diplomat_icon
 ]
 
 # Put your 4 rects into an Array so we can easily loop through them
@@ -83,7 +90,7 @@ func update_menu_buttons():
 	var my_archetype = NetworkManager.players[local_id]["archetype"]
 	
 	# set the current icon to the selected archetype icon
-	current_acrhe_icon.texture = load(archetype_icons[my_archetype])
+	current_acrhe_icon.texture = archetype_icons[my_archetype]
 	
 	for i in range(archetype_buttons.size()):
 		var arche_id = i + 1
@@ -140,7 +147,7 @@ func update_ui():
 		
 		# set the respective icon to the selected archetype
 		var arche_id = player_info["archetype"]
-		current_icon.texture = load(archetype_icons[arche_id])
+		current_icon.texture = archetype_icons[arche_id]
 		
 		# Turn bar GREEN if player is ready, RED if not
 		if player_info["ready"]:

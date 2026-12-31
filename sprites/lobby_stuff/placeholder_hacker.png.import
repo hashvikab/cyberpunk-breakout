@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ojn5jormcujn"
-path="res://.godot/imported/placeholder_hacker.png-46e8bd02884d7afc4f9d3af5b91ee2b0.ctex"
+path="res://.godot/imported/placeholder_hacker.png-34eb67d7984f17d75c75e3d389dcf2e0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/placeholder_hacker.png"
-dest_files=["res://.godot/imported/placeholder_hacker.png-46e8bd02884d7afc4f9d3af5b91ee2b0.ctex"]
+source_file="res://sprites/lobby_stuff/placeholder_hacker.png"
+dest_files=["res://.godot/imported/placeholder_hacker.png-34eb67d7984f17d75c75e3d389dcf2e0.ctex"]
 
 [params]
 

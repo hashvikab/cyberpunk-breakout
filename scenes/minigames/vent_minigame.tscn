@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c2s8t70woddkd"]
 
 [ext_resource type="Script" uid="uid://cak67ojfhfmw2" path="res://scripts/minigame/vent_minigame.gd" id="1_jugyv"]
-[ext_resource type="Texture2D" uid="uid://k41m6up1bdon" path="res://sprites/vent_minigame_image.png" id="2_1jhqm"]
+[ext_resource type="Texture2D" uid="uid://k41m6up1bdon" path="res://sprites/ability_sprites/vent_minigame_image.png" id="2_1jhqm"]
 [ext_resource type="Script" uid="uid://balwx3ie6nm62" path="res://scripts/minigame/vent_minigame_dial.gd" id="2_drq5j"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_2ebkc"]

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bb4h3nnqipds0"
-path="res://.godot/imported/16x32 Idle-Sheet.png-69c9dcd96e653162c1977a8281019105.ctex"
+uid="uid://k41m6up1bdon"
+path="res://.godot/imported/vent_minigame_image.png-5cbb6f68fca5eb5fb7fe496d053943ea.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/16x32 Idle-Sheet.png"
-dest_files=["res://.godot/imported/16x32 Idle-Sheet.png-69c9dcd96e653162c1977a8281019105.ctex"]
+source_file="res://sprites/ability_sprites/vent_minigame_image.png"
+dest_files=["res://.godot/imported/vent_minigame_image.png-5cbb6f68fca5eb5fb7fe496d053943ea.ctex"]
 
 [params]
 

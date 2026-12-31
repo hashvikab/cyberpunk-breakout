@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dox2wwgt0xm0m"
-path="res://.godot/imported/diplomat_enemy_marker.png-7920bc45d931937992f5138f6444e6e4.ctex"
+uid="uid://2soiw8pcg1a8"
+path="res://.godot/imported/tank_attack_icon.png-fddd6a8c150c6d334aba3dd2c336cbda.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/diplomat_enemy_marker.png"
-dest_files=["res://.godot/imported/diplomat_enemy_marker.png-7920bc45d931937992f5138f6444e6e4.ctex"]
+source_file="res://sprites/ability_sprites/tank_attack_icon.png"
+dest_files=["res://.godot/imported/tank_attack_icon.png-fddd6a8c150c6d334aba3dd2c336cbda.ctex"]
 
 [params]
 

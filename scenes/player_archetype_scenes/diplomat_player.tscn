@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dp02l5ykkpdcq"]
 
 [ext_resource type="Script" uid="uid://cklesubp48h4m" path="res://scripts/archetype_scripts/diplomat_player.gd" id="1_t8x4c"]
-[ext_resource type="Texture2D" uid="uid://dg6681t17uxdt" path="res://sprites/Diplomat_Sheet.png" id="2_gqwkh"]
+[ext_resource type="Texture2D" uid="uid://dg6681t17uxdt" path="res://sprites/animations/Diplomat_Sheet.png" id="2_gqwkh"]
 [ext_resource type="PackedScene" uid="uid://diagaw3pqtn60" path="res://scenes/UI/player_hud.tscn" id="3_gqwkh"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_aja6u"]

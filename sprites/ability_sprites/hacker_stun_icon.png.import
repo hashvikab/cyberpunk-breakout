@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://6u8jub5d5akl"
-path="res://.godot/imported/Tank_Sheet.png-0e624e9c4c1aae642c9d1e37bd779fa7.ctex"
+uid="uid://b4tku6wqxy4ar"
+path="res://.godot/imported/hacker_stun_icon.png-ba902943a882a0afb463da6184fff3c1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/Tank_Sheet.png"
-dest_files=["res://.godot/imported/Tank_Sheet.png-0e624e9c4c1aae642c9d1e37bd779fa7.ctex"]
+source_file="res://sprites/ability_sprites/hacker_stun_icon.png"
+dest_files=["res://.godot/imported/hacker_stun_icon.png-ba902943a882a0afb463da6184fff3c1.ctex"]
 
 [params]
 

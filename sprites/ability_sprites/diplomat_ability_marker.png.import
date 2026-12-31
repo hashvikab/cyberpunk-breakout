@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dhwk54myg0ebc"
-path="res://.godot/imported/Engineer_Sheet.png-c42489284a77f6150a2faedbbebd1cc3.ctex"
+uid="uid://cxoph84nhregj"
+path="res://.godot/imported/diplomat_ability_marker.png-70dc6e7fa453aa365d78e884b69d0f7d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/Engineer_Sheet.png"
-dest_files=["res://.godot/imported/Engineer_Sheet.png-c42489284a77f6150a2faedbbebd1cc3.ctex"]
+source_file="res://sprites/ability_sprites/diplomat_ability_marker.png"
+dest_files=["res://.godot/imported/diplomat_ability_marker.png-70dc6e7fa453aa365d78e884b69d0f7d.ctex"]
 
 [params]
 

@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://baa3edb05v3a2"]
 
 [ext_resource type="Script" uid="uid://b0a1sighb5tdj" path="res://scripts/player_ability_scripts/diplomat_control_area.gd" id="1_41v2j"]
-[ext_resource type="Texture2D" uid="uid://cxoph84nhregj" path="res://sprites/diplomat_ability_marker.png" id="2_ldium"]
-[ext_resource type="Texture2D" uid="uid://dox2wwgt0xm0m" path="res://sprites/diplomat_enemy_marker.png" id="2_nm40s"]
+[ext_resource type="Texture2D" uid="uid://bc5og0a0tltgv" path="res://sprites/ability_sprites/diplomat_enemy_select.png" id="2_cmgjj"]
+[ext_resource type="Texture2D" uid="uid://cxoph84nhregj" path="res://sprites/ability_sprites/diplomat_ability_marker.png" id="2_ldium"]
+[ext_resource type="Texture2D" uid="uid://dox2wwgt0xm0m" path="res://sprites/ability_sprites/diplomat_enemy_marker.png" id="2_nm40s"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_2ebkc"]
 radius = 100.0
@@ -24,6 +25,8 @@ outline_color = Color(0, 0, 0, 1)
 
 [node name="diplomat_control_area" type="Node2D" unique_id=1015368141]
 script = ExtResource("1_41v2j")
+selected_texture = ExtResource("2_cmgjj")
+marker_texture = ExtResource("2_nm40s")
 
 [node name="selection_circle" type="Sprite2D" parent="." unique_id=80242603]
 z_index = 5

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bh3k0y74m756e"
-path="res://.godot/imported/16x32 Run-Sheet.png-064e0523879a83c4f0976531de89bafe.ctex"
+uid="uid://bsac804wvyl6y"
+path="res://.godot/imported/engineer_heal_icon.png-8b38720e6255615b15e8d6c56ec28bd4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/16x32 Run-Sheet.png"
-dest_files=["res://.godot/imported/16x32 Run-Sheet.png-064e0523879a83c4f0976531de89bafe.ctex"]
+source_file="res://sprites/ability_sprites/engineer_heal_icon.png"
+dest_files=["res://.godot/imported/engineer_heal_icon.png-8b38720e6255615b15e8d6c56ec28bd4.ctex"]
 
 [params]
 

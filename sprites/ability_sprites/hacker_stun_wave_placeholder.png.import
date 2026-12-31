@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://rstanyvyjf2g"
-path="res://.godot/imported/chair.png-62cb27c108ac838d1c6cdcc0af6bab02.ctex"
+uid="uid://dlnfxd0ky422x"
+path="res://.godot/imported/hacker_stun_wave_placeholder.png-0722bb7e2902853102c20a73d03c0289.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/chair.png"
-dest_files=["res://.godot/imported/chair.png-62cb27c108ac838d1c6cdcc0af6bab02.ctex"]
+source_file="res://sprites/ability_sprites/hacker_stun_wave_placeholder.png"
+dest_files=["res://.godot/imported/hacker_stun_wave_placeholder.png-0722bb7e2902853102c20a73d03c0289.ctex"]
 
 [params]
 

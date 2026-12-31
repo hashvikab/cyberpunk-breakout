@@ -1,9 +1,9 @@
 [gd_scene format=4 uid="uid://ctro7fw5y1v75"]
 
-[ext_resource type="Texture2D" uid="uid://dyu75us3wbly2" path="res://sprites/level_tiles_sheet.png" id="1_bw3rj"]
+[ext_resource type="Texture2D" uid="uid://dyu75us3wbly2" path="res://sprites/level/level_tiles_sheet.png" id="1_bw3rj"]
 [ext_resource type="Script" uid="uid://cnwtaauvmvbrt" path="res://scripts/level_scripts/level_0.gd" id="1_wjk5u"]
 [ext_resource type="PackedScene" uid="uid://b8b0iealii8l7" path="res://scenes/patrolling_enemy.tscn" id="3_osc7o"]
-[ext_resource type="Texture2D" uid="uid://cvgqk0v713a1c" path="res://sprites/coder.png" id="6_gj3kh"]
+[ext_resource type="Texture2D" uid="uid://cvgqk0v713a1c" path="res://sprites/level/coder.png" id="6_gj3kh"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bw3rj"]
 texture = ExtResource("1_bw3rj")

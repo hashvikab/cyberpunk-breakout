@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b8b0iealii8l7"]
 
 [ext_resource type="Script" uid="uid://bfronbldl7bag" path="res://scripts/patrolling_enemy.gd" id="1_nfsd3"]
-[ext_resource type="Texture2D" uid="uid://ck1ejk6pfp0tp" path="res://sprites/Enemy_Robot-Sheet.png" id="2_nfsd3"]
+[ext_resource type="Texture2D" uid="uid://ck1ejk6pfp0tp" path="res://sprites/animations/Enemy_Robot-Sheet.png" id="2_nfsd3"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_nfsd3"]
 properties/0/path = NodePath(".:position")

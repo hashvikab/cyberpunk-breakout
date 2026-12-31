@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bc5og0a0tltgv"
-path="res://.godot/imported/diplomat_enemy_select.png-83ac8469996fe4bd1b9b8b4ae5e3bed6.ctex"
+uid="uid://7a7tds2aem2d"
+path="res://.godot/imported/main_menu_BG.jpeg-f95a73742a7073c854d03e1ae5a1ab80.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/diplomat_enemy_select.png"
-dest_files=["res://.godot/imported/diplomat_enemy_select.png-83ac8469996fe4bd1b9b8b4ae5e3bed6.ctex"]
+source_file="res://sprites/lobby_stuff/main_menu_BG.jpeg"
+dest_files=["res://.godot/imported/main_menu_BG.jpeg-f95a73742a7073c854d03e1ae5a1ab80.ctex"]
 
 [params]
 

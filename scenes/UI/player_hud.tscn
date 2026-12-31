@@ -2,13 +2,20 @@
 
 [ext_resource type="Script" uid="uid://debsj4x1anntu" path="res://scripts/player_hud.gd" id="1_umbc4"]
 [ext_resource type="Texture2D" uid="uid://bb6ybi43la4wt" path="res://sprites/cyberpunk_hud_overlay.png" id="2_q0ngs"]
-[ext_resource type="Texture2D" uid="uid://buwb47ghby0ct" path="res://sprites/icon.svg" id="3_r6s25"]
+[ext_resource type="Texture2D" uid="uid://2soiw8pcg1a8" path="res://sprites/ability_sprites/tank_attack_icon.png" id="3_gie0l"]
+[ext_resource type="Texture2D" uid="uid://b4tku6wqxy4ar" path="res://sprites/ability_sprites/hacker_stun_icon.png" id="4_h0vcf"]
+[ext_resource type="Texture2D" uid="uid://bsac804wvyl6y" path="res://sprites/ability_sprites/engineer_heal_icon.png" id="5_q3qdk"]
+[ext_resource type="Texture2D" uid="uid://im7ary6o7sur" path="res://sprites/ability_sprites/diplomat_icon.png" id="6_jmxw4"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2ebkc"]
 
 [node name="player_hud" type="CanvasLayer" unique_id=2147139963]
 script = ExtResource("1_umbc4")
 sprite_sheet = ExtResource("2_q0ngs")
+tank_icon = ExtResource("3_gie0l")
+hacker_icon = ExtResource("4_h0vcf")
+engineer_icon = ExtResource("5_q3qdk")
+diplomat_icon = ExtResource("6_jmxw4")
 
 [node name="overlay" type="TextureRect" parent="." unique_id=1135354984]
 anchors_preset = 15
@@ -30,7 +37,7 @@ offset_right = -102.0
 offset_bottom = -148.0
 grow_horizontal = 0
 grow_vertical = 0
-texture = ExtResource("3_r6s25")
+texture = ExtResource("4_h0vcf")
 expand_mode = 1
 
 [node name="cooldown_arc" type="Control" parent="." unique_id=727009121]

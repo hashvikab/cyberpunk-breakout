@@ -2,10 +2,11 @@
 
 [ext_resource type="Script" uid="uid://jgfk5u31iags" path="res://scripts/lobby_room.gd" id="1_lsthe"]
 [ext_resource type="Texture2D" uid="uid://buwb47ghby0ct" path="res://sprites/icon.svg" id="1_wjbq6"]
-[ext_resource type="Texture2D" uid="uid://dwqsnlfvud364" path="res://sprites/placeholder_tank.png" id="3_ovwvm"]
-[ext_resource type="Texture2D" uid="uid://ojn5jormcujn" path="res://sprites/placeholder_hacker.png" id="4_ejmfx"]
-[ext_resource type="Texture2D" uid="uid://cg0ncbdx0bd84" path="res://sprites/placeholder_engineer.png" id="5_0idps"]
-[ext_resource type="Texture2D" uid="uid://cq13kprwwgjym" path="res://sprites/placeholder_diplomat.png" id="6_wyy22"]
+[ext_resource type="Texture2D" uid="uid://dav6rnpvbk4v6" path="res://sprites/lobby_stuff/lobby_BG.jpeg" id="2_ejmfx"]
+[ext_resource type="Texture2D" uid="uid://dwqsnlfvud364" path="res://sprites/lobby_stuff/placeholder_tank.png" id="3_ovwvm"]
+[ext_resource type="Texture2D" uid="uid://ojn5jormcujn" path="res://sprites/lobby_stuff/placeholder_hacker.png" id="4_ejmfx"]
+[ext_resource type="Texture2D" uid="uid://cg0ncbdx0bd84" path="res://sprites/lobby_stuff/placeholder_engineer.png" id="5_0idps"]
+[ext_resource type="Texture2D" uid="uid://cq13kprwwgjym" path="res://sprites/lobby_stuff/placeholder_diplomat.png" id="6_wyy22"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_2ebkc"]
 font_color = Color(0, 0, 0, 1)
@@ -28,6 +29,21 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_lsthe")
 archetype_buttons = [NodePath("selection_panel/archetype_selection_box/tank/tank"), NodePath("selection_panel/archetype_selection_box/hacker/hacker"), NodePath("selection_panel/archetype_selection_box/medic/medic"), NodePath("selection_panel/archetype_selection_box/diplomat/diplomat")]
+default_icon = ExtResource("1_wjbq6")
+tank_icon = ExtResource("3_ovwvm")
+hacker_icon = ExtResource("4_ejmfx")
+engineer_icon = ExtResource("5_0idps")
+diplomat_icon = ExtResource("6_wyy22")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1353146043]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_ejmfx")
+expand_mode = 1
 
 [node name="player_details_panel" type="VBoxContainer" parent="." unique_id=1500844101]
 layout_mode = 1
