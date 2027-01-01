@@ -83,40 +83,51 @@ func start_game(level: int):
 # Called when a player clicks "Ready"
 @rpc("any_peer", "call_local", "reliable")
 func set_player_ready(is_ready: bool):
+	if not multiplayer.is_server():
+		return
 	var sender_id = multiplayer.get_remote_sender_id()
 	# If called locally on host
 	if sender_id == 0:
 		sender_id = multiplayer.get_unique_id()
-		
-	if players.has(sender_id):
-		players[sender_id]["ready"] = is_ready
-		
-	# If this is the host receiving the call, tell all clients to update
-	if multiplayer.is_server():
-		rpc("sync_player_list", players)
+	
+	if not players.has(sender_id):
+		return
+	# Require an archetype before allowing Ready
+	if is_ready and players[sender_id]["archetype"] == 0:
+		return
+	
+	players[sender_id]["ready"] = is_ready
+	rpc("sync_player_list", players)
 
 # Called when player clicks the respective archetype in the selection panel
-# {0 : no selection, 1 : tank, 2 : hacker, 3 : medic, 4 : diplomat}
+# {0 : no selection, 1 : tank, 2 : hacker, 3 : engineer, 4 : diplomat}
 @rpc("any_peer", "call_local", "reliable")
 func select_archetype(requested_id: int):
+	if not multiplayer.is_server():
+		return
 	var sender_id = multiplayer.get_remote_sender_id()
 	if sender_id == 0:
 		sender_id = multiplayer.get_unique_id()
-		
-	# ONLY the Server validates and assigns choices
-	if multiplayer.is_server():
-		var is_taken = false
-		
-		# Check if ANY OTHER player already has this archetype
+	
+	if not players.has(sender_id):
+		return
+	if requested_id < 0 or requested_id > 4:
+		return
+	
+	var current_id: int = players[sender_id]["archetype"]
+	if requested_id == current_id:
+		return
+	
+	# Enforce unique picks for non-zero archetypes
+	if requested_id != 0:
 		for peer_id in players:
 			if peer_id != sender_id and players[peer_id]["archetype"] == requested_id:
-				is_taken = true
-				break
-				
-		# If available, set it and sync to everyone
-		if not is_taken:
-			players[sender_id]["archetype"] = requested_id
-			rpc("sync_player_list", players)
+				return
+	
+	players[sender_id]["archetype"] = requested_id
+	# Reset ready state if archetype changes or is cleared
+	players[sender_id]["ready"] = false
+	rpc("sync_player_list", players)
 
 
 # Secret key to scramble the IP bytes (Choose any 4 random numbers between 1 and 255)

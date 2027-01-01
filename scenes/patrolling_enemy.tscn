@@ -348,7 +348,6 @@ radius = 300.0
 radius = 70.0
 
 [node name="patrolling_enemy" type="CharacterBody2D" unique_id=2013721931 groups=["Enemies"]]
-scale = Vector2(0.5, 0.5)
 collision_layer = 4
 slide_on_ceiling = false
 platform_on_leave = 2

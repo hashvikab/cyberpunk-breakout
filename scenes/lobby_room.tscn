@@ -1,26 +1,91 @@
 [gd_scene format=3 uid="uid://diollkiordjir"]
 
 [ext_resource type="Script" uid="uid://jgfk5u31iags" path="res://scripts/lobby_room.gd" id="1_lsthe"]
-[ext_resource type="Texture2D" uid="uid://buwb47ghby0ct" path="res://sprites/icon.svg" id="1_wjbq6"]
 [ext_resource type="Texture2D" uid="uid://dav6rnpvbk4v6" path="res://sprites/lobby_stuff/lobby_BG.jpeg" id="2_ejmfx"]
-[ext_resource type="Texture2D" uid="uid://dwqsnlfvud364" path="res://sprites/lobby_stuff/placeholder_tank.png" id="3_ovwvm"]
-[ext_resource type="Texture2D" uid="uid://ojn5jormcujn" path="res://sprites/lobby_stuff/placeholder_hacker.png" id="4_ejmfx"]
-[ext_resource type="Texture2D" uid="uid://cg0ncbdx0bd84" path="res://sprites/lobby_stuff/placeholder_engineer.png" id="5_0idps"]
-[ext_resource type="Texture2D" uid="uid://cq13kprwwgjym" path="res://sprites/lobby_stuff/placeholder_diplomat.png" id="6_wyy22"]
+[ext_resource type="Texture2D" uid="uid://c0p5q1ahpulek" path="res://sprites/lobby_stuff/qmark_sprite.png" id="3_qmark"]
+[ext_resource type="Texture2D" uid="uid://p618y7xwy3g8" path="res://sprites/lobby_stuff/Tank Enhanced.png" id="4_tank_enh"]
+[ext_resource type="Texture2D" uid="uid://c3m1wamdcmclw" path="res://sprites/lobby_stuff/Hacker Enhanced.png" id="5_hacker_enh"]
+[ext_resource type="Texture2D" uid="uid://daxktee8fivqj" path="res://sprites/lobby_stuff/Engineer Enhanced.png" id="6_eng_enh"]
+[ext_resource type="Texture2D" uid="uid://cxjhtew57yyq6" path="res://sprites/lobby_stuff/Diplomat Enchanced.png" id="7_dip_enh"]
+[ext_resource type="Texture2D" uid="uid://2soiw8pcg1a8" path="res://sprites/ability_sprites/tank_attack_icon.png" id="8_tank_ico"]
+[ext_resource type="Texture2D" uid="uid://b4tku6wqxy4ar" path="res://sprites/ability_sprites/hacker_stun_icon.png" id="9_hacker_ico"]
+[ext_resource type="Texture2D" uid="uid://bsac804wvyl6y" path="res://sprites/ability_sprites/engineer_heal_icon.png" id="10_eng_ico"]
+[ext_resource type="Texture2D" uid="uid://im7ary6o7sur" path="res://sprites/ability_sprites/diplomat_icon.png" id="11_dip_ico"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_2ebkc"]
-font_color = Color(0, 0, 0, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel_bg"]
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+bg_color = Color(0.04, 0.06, 0.1, 0.88)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.24, 0.65, 0.85, 0.78)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
-[sub_resource type="LabelSettings" id="LabelSettings_ovwvm"]
-font_color = Color(0, 1, 0, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slot_red"]
+content_margin_left = 6.0
+content_margin_top = 5.0
+content_margin_right = 6.0
+content_margin_bottom = 5.0
+bg_color = Color(0.05, 0.07, 0.11, 0.84)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.95, 0.22, 0.22, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
 
-[sub_resource type="LabelSettings" id="LabelSettings_0idps"]
-font_color = Color(0, 0, 0, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_arch_card"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.08, 0.11, 0.16, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.35, 0.45, 0.58, 0.85)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
 
-[sub_resource type="LabelSettings" id="LabelSettings_ejmfx"]
-font_color = Color(0, 1, 0, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge"]
+bg_color = Color(0, 0, 0, 0.82)
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
-[node name="lobby_room" type="Control" unique_id=1254359202 node_paths=PackedStringArray("archetype_buttons")]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_btn"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
+font_size = 18
+font_color = Color(0.85, 0.96, 1, 1)
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_slot"]
+font_size = 11
+font_color = Color(0.92, 0.95, 1, 1)
+outline_size = 3
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_code"]
+font_size = 18
+font_color = Color(1, 1, 1, 1)
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+
+[node name="lobby_room" type="Control" node_paths=PackedStringArray("archetype_cards", "archetype_buttons")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -28,14 +93,19 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_lsthe")
-archetype_buttons = [NodePath("selection_panel/archetype_selection_box/tank/tank"), NodePath("selection_panel/archetype_selection_box/hacker/hacker"), NodePath("selection_panel/archetype_selection_box/medic/medic"), NodePath("selection_panel/archetype_selection_box/diplomat/diplomat")]
-default_icon = ExtResource("1_wjbq6")
-tank_icon = ExtResource("3_ovwvm")
-hacker_icon = ExtResource("4_ejmfx")
-engineer_icon = ExtResource("5_0idps")
-diplomat_icon = ExtResource("6_wyy22")
+archetype_cards = [NodePath("selection_panel/vbox/archetype_selection_box/tank"), NodePath("selection_panel/vbox/archetype_selection_box/hacker"), NodePath("selection_panel/vbox/archetype_selection_box/engineer"), NodePath("selection_panel/vbox/archetype_selection_box/diplomat")]
+archetype_buttons = [NodePath("selection_panel/vbox/archetype_selection_box/tank/button"), NodePath("selection_panel/vbox/archetype_selection_box/hacker/button"), NodePath("selection_panel/vbox/archetype_selection_box/engineer/button"), NodePath("selection_panel/vbox/archetype_selection_box/diplomat/button")]
+default_icon = ExtResource("3_qmark")
+tank_icon = ExtResource("4_tank_enh")
+hacker_icon = ExtResource("5_hacker_enh")
+engineer_icon = ExtResource("6_eng_enh")
+diplomat_icon = ExtResource("7_dip_enh")
+tank_ability_icon = ExtResource("8_tank_ico")
+hacker_ability_icon = ExtResource("9_hacker_ico")
+engineer_ability_icon = ExtResource("10_eng_ico")
+diplomat_ability_icon = ExtResource("11_dip_ico")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1353146043]
+[node name="TextureRect" type="TextureRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -45,510 +115,445 @@ grow_vertical = 2
 texture = ExtResource("2_ejmfx")
 expand_mode = 1
 
-[node name="player_details_panel" type="VBoxContainer" parent="." unique_id=1500844101]
+[node name="selection_panel" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 30.0
+offset_right = 492.0
+offset_bottom = 194.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel_bg")
+
+[node name="vbox" type="VBoxContainer" parent="selection_panel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="selection_panel/vbox"]
+layout_mode = 2
+text = "SELECT ARCHETYPE"
+label_settings = SubResource("LabelSettings_title")
+horizontal_alignment = 1
+
+[node name="archetype_selection_box" type="HBoxContainer" parent="selection_panel/vbox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="tank" type="PanelContainer" parent="selection_panel/vbox/archetype_selection_box"]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_arch_card")
+
+[node name="icon" type="TextureRect" parent="selection_panel/vbox/archetype_selection_box/tank"]
+texture_filter = 2
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("8_tank_ico")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="status_overlay" type="Control" parent="selection_panel/vbox/archetype_selection_box/tank"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="badge" type="PanelContainer" parent="selection_panel/vbox/archetype_selection_box/tank/status_overlay"]
+visible = false
 layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 50.0
-offset_top = -81.5
-offset_right = 178.0
-offset_bottom = 81.5
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -22.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge")
+
+[node name="Label" type="Label" parent="selection_panel/vbox/archetype_selection_box/tank/status_overlay/badge"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "SELECTED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="button" type="Button" parent="selection_panel/vbox/archetype_selection_box/tank"]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_btn")
+flat = true
+
+[node name="hacker" type="PanelContainer" parent="selection_panel/vbox/archetype_selection_box"]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_arch_card")
+
+[node name="icon" type="TextureRect" parent="selection_panel/vbox/archetype_selection_box/hacker"]
+texture_filter = 2
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("9_hacker_ico")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="status_overlay" type="Control" parent="selection_panel/vbox/archetype_selection_box/hacker"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="badge" type="PanelContainer" parent="selection_panel/vbox/archetype_selection_box/hacker/status_overlay"]
+visible = false
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -22.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge")
+
+[node name="Label" type="Label" parent="selection_panel/vbox/archetype_selection_box/hacker/status_overlay/badge"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "SELECTED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="button" type="Button" parent="selection_panel/vbox/archetype_selection_box/hacker"]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_btn")
+flat = true
+
+[node name="engineer" type="PanelContainer" parent="selection_panel/vbox/archetype_selection_box"]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_arch_card")
+
+[node name="icon" type="TextureRect" parent="selection_panel/vbox/archetype_selection_box/engineer"]
+texture_filter = 2
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("10_eng_ico")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="status_overlay" type="Control" parent="selection_panel/vbox/archetype_selection_box/engineer"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="badge" type="PanelContainer" parent="selection_panel/vbox/archetype_selection_box/engineer/status_overlay"]
+visible = false
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -22.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge")
+
+[node name="Label" type="Label" parent="selection_panel/vbox/archetype_selection_box/engineer/status_overlay/badge"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "SELECTED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="button" type="Button" parent="selection_panel/vbox/archetype_selection_box/engineer"]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_btn")
+flat = true
+
+[node name="diplomat" type="PanelContainer" parent="selection_panel/vbox/archetype_selection_box"]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_arch_card")
+
+[node name="icon" type="TextureRect" parent="selection_panel/vbox/archetype_selection_box/diplomat"]
+texture_filter = 2
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("11_dip_ico")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="status_overlay" type="Control" parent="selection_panel/vbox/archetype_selection_box/diplomat"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="badge" type="PanelContainer" parent="selection_panel/vbox/archetype_selection_box/diplomat/status_overlay"]
+visible = false
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -22.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge")
+
+[node name="Label" type="Label" parent="selection_panel/vbox/archetype_selection_box/diplomat/status_overlay/badge"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "SELECTED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="button" type="Button" parent="selection_panel/vbox/archetype_selection_box/diplomat"]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_btn")
+flat = true
+
+[node name="player_details_panel" type="Control" parent="."]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 212.0
+offset_right = 296.0
+offset_bottom = 266.0
+
+[node name="ready" type="Button" parent="player_details_panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
 grow_vertical = 2
-size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 18
+disabled = true
+text = "SELECT ARCHETYPE"
 
-[node name="icon" type="TextureRect" parent="player_details_panel" unique_id=1914923704]
-custom_minimum_size = Vector2(128, 128)
-custom_maximum_size = Vector2(128, 128)
+[node name="archetype_info_panel" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 36.0
+offset_top = 286.0
+offset_right = 492.0
+offset_bottom = 456.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel_bg")
+
+[node name="vbox" type="VBoxContainer" parent="archetype_info_panel"]
 layout_mode = 2
-texture = ExtResource("1_wjbq6")
+mouse_filter = 2
+theme_override_constants/separation = 6
 
-[node name="ready" type="Button" parent="player_details_panel" unique_id=95084459]
+[node name="header" type="HBoxContainer" parent="archetype_info_panel/vbox"]
 layout_mode = 2
-text = "READY"
+mouse_filter = 2
+theme_override_constants/separation = 10
 
-[node name="players" type="VBoxContainer" parent="." unique_id=1610542959]
+[node name="name_label" type="Label" parent="archetype_info_panel/vbox/header"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.98, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "ARCHETYPE"
+
+[node name="role_label" type="Label" parent="archetype_info_panel/vbox/header"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0.5, 0.85, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = "Role"
+
+[node name="status_label" type="Label" parent="archetype_info_panel/vbox/header"]
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 2
+
+[node name="description_label" type="Label" parent="archetype_info_panel/vbox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.84, 0.88, 0.94, 1)
+theme_override_font_sizes/font_size = 14
+text = "Character description goes here."
+autowrap_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="archetype_info_panel/vbox"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ability_title_label" type="Label" parent="archetype_info_panel/vbox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.35, 1)
+theme_override_font_sizes/font_size = 14
+text = "ABILITY: Name [Q]"
+
+[node name="ability_desc_label" type="Label" parent="archetype_info_panel/vbox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.8, 0.86, 0.92, 1)
+theme_override_font_sizes/font_size = 13
+text = "Ability details go here."
+autowrap_mode = 2
+
+[node name="players" type="VBoxContainer" parent="."]
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -252.0
-offset_top = -206.0
-offset_right = -100.0
-offset_bottom = 206.0
+offset_left = -164.0
+offset_top = -304.0
+offset_right = -36.0
+offset_bottom = 304.0
 grow_horizontal = 0
 grow_vertical = 2
+theme_override_constants/separation = 8
+alignment = 1
 
-[node name="player1" type="HBoxContainer" parent="players" unique_id=873547696]
+[node name="player1" type="PanelContainer" parent="players"]
+custom_minimum_size = Vector2(128, 146)
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_slot_red")
 
-[node name="bar1" type="ColorRect" parent="players/player1" unique_id=1181195169]
-custom_minimum_size = Vector2(20, 0)
-custom_maximum_size = Vector2(-1, 60)
+[node name="vbox" type="VBoxContainer" parent="players/player1"]
 layout_mode = 2
-offset_transform_enabled = true
-offset_transform_position = Vector2(0, 20)
-color = Color(1, 0, 0, 1)
+theme_override_constants/separation = 2
 
-[node name="icon" type="TextureRect" parent="players/player1" unique_id=2047187307]
-custom_minimum_size = Vector2(100, 100)
-custom_maximum_size = Vector2(100, 100)
+[node name="icon" type="TextureRect" parent="players/player1/vbox"]
+texture_filter = 2
+custom_minimum_size = Vector2(0, 114)
 layout_mode = 2
-texture = ExtResource("1_wjbq6")
+size_flags_vertical = 3
+texture = ExtResource("3_qmark")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="player2" type="HBoxContainer" parent="players" unique_id=1855553508]
+[node name="label" type="Label" parent="players/player1/vbox"]
 layout_mode = 2
+text = "P1"
+label_settings = SubResource("LabelSettings_slot")
+horizontal_alignment = 1
+text_overrun_behavior = 3
 
-[node name="bar2" type="ColorRect" parent="players/player2" unique_id=1963900786]
-custom_minimum_size = Vector2(20, 0)
-custom_maximum_size = Vector2(-1, 60)
+[node name="player2" type="PanelContainer" parent="players"]
+custom_minimum_size = Vector2(128, 146)
 layout_mode = 2
-offset_transform_enabled = true
-offset_transform_position = Vector2(0, 20)
-color = Color(1, 0, 0, 1)
+theme_override_styles/panel = SubResource("StyleBoxFlat_slot_red")
 
-[node name="icon" type="TextureRect" parent="players/player2" unique_id=1302873017]
-custom_minimum_size = Vector2(100, 100)
-custom_maximum_size = Vector2(100, 100)
+[node name="vbox" type="VBoxContainer" parent="players/player2"]
 layout_mode = 2
-texture = ExtResource("1_wjbq6")
+theme_override_constants/separation = 2
 
-[node name="player3" type="HBoxContainer" parent="players" unique_id=1898702542]
+[node name="icon" type="TextureRect" parent="players/player2/vbox"]
+texture_filter = 2
+custom_minimum_size = Vector2(0, 114)
 layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("3_qmark")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="bar3" type="ColorRect" parent="players/player3" unique_id=116423430]
-custom_minimum_size = Vector2(20, 0)
-custom_maximum_size = Vector2(-1, 60)
+[node name="label" type="Label" parent="players/player2/vbox"]
 layout_mode = 2
-offset_transform_enabled = true
-offset_transform_position = Vector2(0, 20)
-color = Color(1, 0, 0, 1)
+text = "P2"
+label_settings = SubResource("LabelSettings_slot")
+horizontal_alignment = 1
+text_overrun_behavior = 3
 
-[node name="icon" type="TextureRect" parent="players/player3" unique_id=986626622]
-custom_minimum_size = Vector2(100, 100)
-custom_maximum_size = Vector2(100, 100)
+[node name="player3" type="PanelContainer" parent="players"]
+custom_minimum_size = Vector2(128, 146)
 layout_mode = 2
-texture = ExtResource("1_wjbq6")
+theme_override_styles/panel = SubResource("StyleBoxFlat_slot_red")
 
-[node name="player4" type="HBoxContainer" parent="players" unique_id=903086916]
+[node name="vbox" type="VBoxContainer" parent="players/player3"]
 layout_mode = 2
+theme_override_constants/separation = 2
 
-[node name="bar4" type="ColorRect" parent="players/player4" unique_id=145286029]
-custom_minimum_size = Vector2(20, 0)
-custom_maximum_size = Vector2(-1, 60)
+[node name="icon" type="TextureRect" parent="players/player3/vbox"]
+texture_filter = 2
+custom_minimum_size = Vector2(0, 114)
 layout_mode = 2
-offset_transform_enabled = true
-offset_transform_position = Vector2(0, 20)
-color = Color(1, 0, 0, 1)
+size_flags_vertical = 3
+texture = ExtResource("3_qmark")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="icon" type="TextureRect" parent="players/player4" unique_id=1479698438]
-custom_minimum_size = Vector2(100, 100)
-custom_maximum_size = Vector2(100, 100)
+[node name="label" type="Label" parent="players/player3/vbox"]
 layout_mode = 2
-texture = ExtResource("1_wjbq6")
+text = "P3"
+label_settings = SubResource("LabelSettings_slot")
+horizontal_alignment = 1
+text_overrun_behavior = 3
 
-[node name="start_game_panel" type="VBoxContainer" parent="." unique_id=1392236871]
+[node name="player4" type="PanelContainer" parent="players"]
+custom_minimum_size = Vector2(128, 146)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_slot_red")
+
+[node name="vbox" type="VBoxContainer" parent="players/player4"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="icon" type="TextureRect" parent="players/player4/vbox"]
+texture_filter = 2
+custom_minimum_size = Vector2(0, 114)
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("3_qmark")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="label" type="Label" parent="players/player4/vbox"]
+layout_mode = 2
+text = "P4"
+label_settings = SubResource("LabelSettings_slot")
+horizontal_alignment = 1
+text_overrun_behavior = 3
+
+[node name="start_game_panel" type="VBoxContainer" parent="."]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -53.0
-offset_top = -148.0
-offset_right = 53.0
-offset_bottom = -90.0
+offset_left = -160.0
+offset_top = -118.0
+offset_right = 160.0
+offset_bottom = -32.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_constants/separation = 8
+alignment = 1
 
-[node name="code_label" type="Label" parent="start_game_panel" unique_id=547458167]
+[node name="code_label" type="Label" parent="start_game_panel"]
 layout_mode = 2
 text = "CODE"
+label_settings = SubResource("LabelSettings_code")
 horizontal_alignment = 1
 
-[node name="start_game" type="Button" parent="start_game_panel" unique_id=37966279]
+[node name="start_game" type="Button" parent="start_game_panel"]
+custom_minimum_size = Vector2(200, 44)
 layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 18
 text = "START GAME"
-
-[node name="selection_panel" type="Control" parent="." unique_id=896637026]
-anchors_preset = 0
-offset_left = 40.0
-offset_top = 40.0
-offset_right = 478.0
-offset_bottom = 200.0
-
-[node name="ColorRect" type="ColorRect" parent="selection_panel" unique_id=1662283406]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 1)
-
-[node name="Label" type="Label" parent="selection_panel" unique_id=535500559]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -74.0
-offset_right = 74.0
-offset_bottom = 23.0
-grow_horizontal = 2
-text = "SELECT ARCHETYPE"
-
-[node name="archetype_selection_box" type="HBoxContainer" parent="selection_panel" unique_id=1447891360]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -206.0
-offset_top = -50.0
-offset_right = 206.0
-offset_bottom = 50.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="tank" type="TextureRect" parent="selection_panel/archetype_selection_box" unique_id=1896636948]
-custom_minimum_size = Vector2(100, 100)
-custom_maximum_size = Vector2(100, 100)
-layout_mode = 2
-texture = ExtResource("3_ovwvm")
-
-[node name="tank" type="Button" parent="selection_panel/archetype_selection_box/tank" unique_id=1611547329]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-flat = true
-
-[node name="ColorRect" type="ColorRect" parent="selection_panel/archetype_selection_box/tank/tank" unique_id=960011734]
-visible = false
-custom_minimum_size = Vector2(100, 20)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -70.0
-offset_top = -10.0
-offset_right = 70.0
-offset_bottom = 10.0
-grow_horizontal = 2
-grow_vertical = 2
-rotation = 0.7853982
-pivot_offset = Vector2(70, 10)
-
-[node name="Label" type="Label" parent="selection_panel/archetype_selection_box/tank/tank/ColorRect" unique_id=1463188955]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -54.0
-offset_top = -11.5
-offset_right = 54.0
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-text = "TAKEN"
-label_settings = SubResource("LabelSettings_2ebkc")
-horizontal_alignment = 1
-
-[node name="ColorRect2" type="ColorRect" parent="selection_panel/archetype_selection_box/tank/tank" unique_id=159354143]
-visible = false
-custom_minimum_size = Vector2(100, 20)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -70.0
-offset_top = -10.0
-offset_right = 70.0
-offset_bottom = 10.0
-grow_horizontal = 2
-grow_vertical = 2
-rotation = 0.7853982
-pivot_offset = Vector2(70, 10)
-
-[node name="Label" type="Label" parent="selection_panel/archetype_selection_box/tank/tank/ColorRect2" unique_id=259061219]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -54.0
-offset_top = -11.5
-offset_right = 54.0
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-text = "SELECTED"
-label_settings = SubResource("LabelSettings_ovwvm")
-horizontal_alignment = 1
-
-[node name="hacker" type="TextureRect" parent="selection_panel/archetype_selection_box" unique_id=1997602298]
-custom_minimum_size = Vector2(100, 100)
-custom_maximum_size = Vector2(100, 100)
-layout_mode = 2
-texture = ExtResource("4_ejmfx")
-
-[node name="hacker" type="Button" parent="selection_panel/archetype_selection_box/hacker" unique_id=1827954237]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-flat = true
-
-[node name="ColorRect" type="ColorRect" parent="selection_panel/archetype_selection_box/hacker/hacker" unique_id=1596749534]
-visible = false
-custom_minimum_size = Vector2(100, 20)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -70.0
-offset_top = -10.0
-offset_right = 70.0
-offset_bottom = 10.0
-grow_horizontal = 2
-grow_vertical = 2
-rotation = 0.7853982
-pivot_offset = Vector2(70, 10)
-
-[node name="Label" type="Label" parent="selection_panel/archetype_selection_box/hacker/hacker/ColorRect" unique_id=1627350984]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -54.0
-offset_top = -11.5
-offset_right = 54.0
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-text = "TAKEN"
-label_settings = SubResource("LabelSettings_2ebkc")
-horizontal_alignment = 1
-
-[node name="ColorRect2" type="ColorRect" parent="selection_panel/archetype_selection_box/hacker/hacker" unique_id=123139207]
-visible = false
-custom_minimum_size = Vector2(100, 20)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -70.0
-offset_top = -10.0
-offset_right = 70.0
-offset_bottom = 10.0
-grow_horizontal = 2
-grow_vertical = 2
-rotation = 0.7853982
-pivot_offset = Vector2(70, 10)
-
-[node name="Label" type="Label" parent="selection_panel/archetype_selection_box/hacker/hacker/ColorRect2" unique_id=1297912219]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -54.0
-offset_top = -11.5
-offset_right = 54.0
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-text = "SELECTED"
-label_settings = SubResource("LabelSettings_ovwvm")
-horizontal_alignment = 1
-
-[node name="medic" type="TextureRect" parent="selection_panel/archetype_selection_box" unique_id=1905074899]
-custom_minimum_size = Vector2(100, 100)
-custom_maximum_size = Vector2(100, 100)
-layout_mode = 2
-texture = ExtResource("5_0idps")
-
-[node name="medic" type="Button" parent="selection_panel/archetype_selection_box/medic" unique_id=310455252]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-flat = true
-
-[node name="ColorRect" type="ColorRect" parent="selection_panel/archetype_selection_box/medic/medic" unique_id=607227971]
-visible = false
-custom_minimum_size = Vector2(100, 20)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -69.999985
-offset_top = -10.0
-offset_right = 70.000015
-offset_bottom = 10.0
-grow_horizontal = 2
-grow_vertical = 2
-rotation = 0.7853982
-pivot_offset = Vector2(70, 10)
-
-[node name="Label" type="Label" parent="selection_panel/archetype_selection_box/medic/medic/ColorRect" unique_id=2109450831]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -54.0
-offset_top = -11.5
-offset_right = 54.0
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-text = "TAKEN"
-label_settings = SubResource("LabelSettings_2ebkc")
-horizontal_alignment = 1
-
-[node name="ColorRect2" type="ColorRect" parent="selection_panel/archetype_selection_box/medic/medic" unique_id=175410435]
-visible = false
-custom_minimum_size = Vector2(100, 20)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -70.0
-offset_top = -10.0
-offset_right = 70.0
-offset_bottom = 10.0
-grow_horizontal = 2
-grow_vertical = 2
-rotation = 0.7853982
-pivot_offset = Vector2(70, 10)
-
-[node name="Label" type="Label" parent="selection_panel/archetype_selection_box/medic/medic/ColorRect2" unique_id=557466968]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -54.0
-offset_top = -11.5
-offset_right = 54.0
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-text = "SELECTED"
-label_settings = SubResource("LabelSettings_ovwvm")
-horizontal_alignment = 1
-
-[node name="diplomat" type="TextureRect" parent="selection_panel/archetype_selection_box" unique_id=1561402863]
-custom_minimum_size = Vector2(100, 100)
-custom_maximum_size = Vector2(100, 100)
-layout_mode = 2
-texture = ExtResource("6_wyy22")
-
-[node name="diplomat" type="Button" parent="selection_panel/archetype_selection_box/diplomat" unique_id=429379000]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-flat = true
-
-[node name="ColorRect" type="ColorRect" parent="selection_panel/archetype_selection_box/diplomat/diplomat" unique_id=443519390]
-visible = false
-custom_minimum_size = Vector2(100, 20)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -69.999985
-offset_top = -10.0
-offset_right = 70.000015
-offset_bottom = 10.0
-grow_horizontal = 2
-grow_vertical = 2
-rotation = 0.7853982
-pivot_offset = Vector2(70, 10)
-
-[node name="Label" type="Label" parent="selection_panel/archetype_selection_box/diplomat/diplomat/ColorRect" unique_id=2128969014]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -54.0
-offset_top = -11.5
-offset_right = 54.0
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-text = "TAKEN"
-label_settings = SubResource("LabelSettings_0idps")
-horizontal_alignment = 1
-
-[node name="ColorRect2" type="ColorRect" parent="selection_panel/archetype_selection_box/diplomat/diplomat" unique_id=1686123557]
-visible = false
-custom_minimum_size = Vector2(100, 20)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -70.0
-offset_top = -10.0
-offset_right = 70.0
-offset_bottom = 10.0
-grow_horizontal = 2
-grow_vertical = 2
-rotation = 0.7853982
-pivot_offset = Vector2(70, 10)
-
-[node name="Label" type="Label" parent="selection_panel/archetype_selection_box/diplomat/diplomat/ColorRect2" unique_id=598990032]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -54.0
-offset_top = -11.5
-offset_right = 54.0
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-text = "SELECTED"
-label_settings = SubResource("LabelSettings_ejmfx")
-horizontal_alignment = 1

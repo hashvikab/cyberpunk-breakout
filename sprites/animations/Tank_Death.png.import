@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://du7dou4qwixkc"
-path="res://.godot/imported/unselected_archetype.jpeg-c98e24c59284e5a45794d8c4a319f245.ctex"
+uid="uid://c481ao5g2jfjl"
+path="res://.godot/imported/Tank_Death.png-b57ba531ce20491e2741e11f6350c44e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/lobby_stuff/unselected_archetype.jpeg"
-dest_files=["res://.godot/imported/unselected_archetype.jpeg-c98e24c59284e5a45794d8c4a319f245.ctex"]
+source_file="res://sprites/animations/Tank_Death.png"
+dest_files=["res://.godot/imported/Tank_Death.png-b57ba531ce20491e2741e11f6350c44e.ctex"]
 
 [params]
 
