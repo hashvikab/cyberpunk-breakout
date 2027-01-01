@@ -34,6 +34,9 @@ var attack_range = 20
 var attack_time = 1.0
 var attack_timer = 0.0
 var attack_damage = 20
+var attack_target: Node2D = null
+var attack_rotate_speed = 10.0
+
 
 var players_in_range : Array[Node] = []
 var visible_player: Node = null
@@ -70,16 +73,15 @@ func _ready() -> void:
 
 func _physics_process(delta):
 	# animation
-	if current_state != State.STUNNED and current_state != State.ATTACK:
+	if current_state != State.STUNNED:
 		var direction_index = wrapi(roundi(eyes.rotation / (TAU / 8.0)), 0, 8)
 		var walk_animation = walk_animations[direction_index]
-		if animator.animation != walk_animation:
+		if animator.animation != walk_animation or not animator.is_playing():
 			animator.play(walk_animation)
-		if direction_index <= 1 or direction_index == 7:
-			if not animator.flip_h:
-				animator.flip_h = true
-		elif animator.flip_h:
-			animator.flip_h = false
+		animator.flip_h = direction_index <= 1 or direction_index == 7
+		if current_state == State.ATTACK:
+			# add attack animation here
+			animator.pause()
 	else:
 		animator.pause()
 	
@@ -127,6 +129,7 @@ func _physics_process(delta):
 	
 	elif current_state == State.CHASE:
 		if visible_player != null and players_in_attack_range.has(visible_player):
+			attack_target = visible_player
 			current_state = State.ATTACK
 			attack_timer = 0
 			return
@@ -149,6 +152,11 @@ func _physics_process(delta):
 	elif current_state == State.ATTACK:
 		velocity = Vector2.ZERO
 		attack_timer += delta
+		
+		if is_instance_valid(attack_target):
+			var target_angle = (attack_target.global_position - global_position).angle()
+			eyes.rotation = rotate_toward(eyes.rotation, target_angle, attack_rotate_speed * delta)
+			last_location = attack_target.global_position
 		
 		if can_attack and attack_timer >= 0.2:
 			attack()

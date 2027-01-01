@@ -2,18 +2,23 @@
 
 [ext_resource type="Script" uid="uid://cn2prph1ibsej" path="res://scripts/main_menu.gd" id="1_l6cm7"]
 [ext_resource type="Texture2D" uid="uid://7a7tds2aem2d" path="res://sprites/lobby_stuff/main_menu_BG.jpeg" id="2_ekxnf"]
+[ext_resource type="Texture2D" uid="uid://d26xrevoc33lq" path="res://sprites/lobby_stuff/host_button.png" id="3_8ln24"]
+[ext_resource type="Texture2D" uid="uid://c2cl6aiu4ic6o" path="res://sprites/lobby_stuff/code_box.png" id="3_wu84c"]
+[ext_resource type="Texture2D" uid="uid://c5ev1cs613pwh" path="res://sprites/lobby_stuff/join_button.png" id="4_8ln24"]
 
-[node name="main_menu" type="Control" unique_id=1913305980]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[sub_resource type="LabelSettings" id="LabelSettings_2ebkc"]
+font_size = 60
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ttxdt"]
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[node name="main_menu" type="CanvasLayer" unique_id=150754282]
 script = ExtResource("1_l6cm7")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1528953028]
-layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -22,36 +27,129 @@ grow_vertical = 2
 texture = ExtResource("2_ekxnf")
 expand_mode = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=569965145]
+[node name="host" type="TextureRect" parent="." unique_id=1711729757]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.0
+offset_top = -52.0
+offset_right = 450.0
+offset_bottom = 248.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.28, 0.28)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("3_8ln24")
+
+[node name="server" type="Button" parent="host" unique_id=989228855]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 42.105347
+offset_top = 42.105225
+offset_right = -34.21045
+offset_bottom = -57.894775
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
+[node name="Label" type="Label" parent="host" unique_id=1141511332]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -61.0
-offset_top = -33.0
-offset_right = 61.0
-offset_bottom = 33.0
+offset_left = -173.5
+offset_top = -41.5
+offset_right = 173.5
+offset_bottom = 41.5
 grow_horizontal = 2
 grow_vertical = 2
+text = "HOST GAME"
+label_settings = SubResource("LabelSettings_2ebkc")
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="server" type="Button" parent="VBoxContainer" unique_id=989228855]
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1249385900]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -121.00003
+offset_top = 130.99997
+offset_right = 113.0
+offset_bottom = 170.99997
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.095, 1.095)
+
+[node name="line_edit" type="TextureRect" parent="HBoxContainer" unique_id=777582990]
+custom_minimum_size = Vector2(150, 40)
 layout_mode = 2
-text = "CREATE LOBBY"
+texture = ExtResource("3_wu84c")
+expand_mode = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=2002014282]
-layout_mode = 2
-
-[node name="LineEdit" type="LineEdit" parent="VBoxContainer/HBoxContainer" unique_id=1941061135]
+[node name="LineEdit" type="LineEdit" parent="HBoxContainer/line_edit" unique_id=1941061135]
 custom_minimum_size = Vector2(100, 0)
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -75.0
+offset_top = -17.0
+offset_right = 75.0
+offset_bottom = 14.000004
+grow_horizontal = 2
+grow_vertical = 2
 placeholder_text = "enter code"
+alignment = 1
 max_length = 5
+flat = true
 
-[node name="client" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=684998836]
+[node name="join" type="TextureRect" parent="HBoxContainer" unique_id=428980101]
+custom_minimum_size = Vector2(80, 40)
+custom_maximum_size = Vector2(-1, 40)
 layout_mode = 2
-text = "JOIN"
+texture = ExtResource("4_8ln24")
+expand_mode = 1
 
-[connection signal="pressed" from="VBoxContainer/server" to="." method="_on_server_pressed"]
-[connection signal="pressed" from="VBoxContainer/HBoxContainer/client" to="." method="_on_client_pressed"]
+[node name="client" type="Button" parent="HBoxContainer/join" unique_id=684998836]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 5.0
+offset_right = -13.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
+[node name="Label" type="Label" parent="HBoxContainer/join" unique_id=1699992894]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -54.5
+offset_top = -34.5
+offset_right = 54.5
+offset_bottom = 34.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "JOIN"
+label_settings = SubResource("LabelSettings_ttxdt")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="host/server" to="." method="_on_server_pressed"]
+[connection signal="pressed" from="HBoxContainer/join/client" to="." method="_on_client_pressed"]
