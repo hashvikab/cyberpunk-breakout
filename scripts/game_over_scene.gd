@@ -1,3 +1,4 @@
+# game over scene
 extends CanvasLayer
 
 @onready var death_message = $death_message

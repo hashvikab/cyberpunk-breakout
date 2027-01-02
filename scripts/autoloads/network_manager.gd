@@ -10,6 +10,7 @@ var current_room_code = ""
 signal player_list_updated
 var max_players = 4
 
+var fade: ColorRect
 var lobby = "res://scenes/lobby_room.tscn"
 
 var current_level = 0
@@ -21,6 +22,22 @@ var levels: Array[String] = [
 func _ready():
 	multiplayer.peer_connected.connect(_on_peer_connected)
 	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
+	
+	# black overlay that survives scene changes
+	var layer := CanvasLayer.new()
+	layer.layer = 100
+	add_child(layer)
+	fade = ColorRect.new()
+	fade.color = Color.BLACK
+	fade.modulate.a = 0.0
+	fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(fade)
+
+func _fade_to(alpha: float) -> void:
+	var tween := create_tween()
+	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tween.tween_property(fade, "modulate:a", alpha, 0.15)
 
 func create_lobby() -> String:
 	var error = peer.create_server(PORT, max_players)
@@ -79,7 +96,11 @@ func sync_player_list(new_players_dict: Dictionary):
 
 @rpc("authority", "call_local", "reliable")
 func start_game(level: int):
+	get_tree().paused = false
 	get_tree().change_scene_to_file(levels[level])
+	await get_tree().process_frame
+	await get_tree().process_frame
+	_fade_to(0.0)
 
 # Called when a player clicks "Ready"
 @rpc("any_peer", "call_local", "reliable")
@@ -193,27 +214,29 @@ var changing_level := false
 var unloaded_peers := {}
 
 func load_level(level: int) -> void:
-	if not multiplayer.is_server() or changing_level or level >= levels.size():
+	if not multiplayer.is_server() or changing_level or level < 0 or level >= levels.size():
 		return
 	changing_level = true
-	
-	# 1. Stop syncing, wait, then remove players
-	unpause.rpc()
-	await get_tree().create_timer(0.5).timeout
+
+	# 1. Freeze and fade out on everyone
+	freeze_level.rpc()
+	await get_tree().create_timer(0.2).timeout
+
+	# 2. Remove players
 	var container = get_tree().current_scene.get_node_or_null("y_sorting/players")
 	if container:
 		for p in container.get_children():
 			p.queue_free()
-	await get_tree().create_timer(0.5).timeout
-	
-	# 2. Everyone unloads the level, and the host waits for all of them
+	await get_tree().create_timer(0.1).timeout
+
+	# 3. Unload everywhere and wait for all peers
 	unloaded_peers.clear()
 	unload_level.rpc()
 	while not players.keys().all(func(id): return unloaded_peers.has(id)):
 		await get_tree().process_frame
-	await get_tree().create_timer(0.3).timeout
-	
-	# 3. Everyone loads the level
+	await get_tree().process_frame
+
+	# 4. Load
 	current_level = level
 	start_game.rpc(level)
 	changing_level = false
@@ -228,6 +251,14 @@ func unpause() -> void:
 		if sync.is_multiplayer_authority():
 			sync.public_visibility = false
 	get_tree().paused = false
+
+@rpc("authority", "call_local", "reliable")
+func freeze_level() -> void:
+	get_tree().paused = true
+	_fade_to(1.0)
+	for sync in get_tree().current_scene.find_children("*", "MultiplayerSynchronizer", true, false):
+		if sync.is_multiplayer_authority():
+			sync.public_visibility = false
 
 @rpc("authority", "call_local", "reliable")
 func unload_level() -> void:
@@ -245,4 +276,4 @@ func confirm_unloaded() -> void:
 @rpc("any_peer", "call_local", "reliable")
 func request_level_finished() -> void:
 	if multiplayer.is_server():
-		load_level(levels.find("res://scenes/level_finished.tscn"))
+		load_level(levels.find("res://scenes/levels/level_finished.tscn"))

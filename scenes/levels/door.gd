@@ -41,10 +41,10 @@ func _on_minigame_closed(layer: CanvasLayer) -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if body.is_in_group("player"):
+	if body.is_in_group("Players"):
 		player_in_range = true
 
 
 func _on_body_exited(body: Node2D) -> void:
-	if body.is_in_group("player"):
+	if body.is_in_group("Players"):
 		player_in_range = false

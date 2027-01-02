@@ -374,39 +374,39 @@ shape = SubResource("CapsuleShape2D_10dfq")
 
 [node name="ray1" type="RayCast2D" parent="eyes/rays" unique_id=2037540810]
 target_position = Vector2(258, -154)
-collision_mask = 7
+collision_mask = 15
 
 [node name="ray2" type="RayCast2D" parent="eyes/rays" unique_id=2040451592]
 target_position = Vector2(278, -114)
-collision_mask = 7
+collision_mask = 15
 
 [node name="ray3" type="RayCast2D" parent="eyes/rays" unique_id=469630908]
 target_position = Vector2(296, -78)
-collision_mask = 7
+collision_mask = 15
 
 [node name="ray4" type="RayCast2D" parent="eyes/rays" unique_id=472720234]
 target_position = Vector2(300, -38)
-collision_mask = 7
+collision_mask = 15
 
 [node name="ray5" type="RayCast2D" parent="eyes/rays" unique_id=1271041916]
 target_position = Vector2(308, 0)
-collision_mask = 7
+collision_mask = 15
 
 [node name="ray6" type="RayCast2D" parent="eyes/rays" unique_id=1325782365]
 target_position = Vector2(298, 36)
-collision_mask = 7
+collision_mask = 15
 
 [node name="ray7" type="RayCast2D" parent="eyes/rays" unique_id=1371958974]
 target_position = Vector2(294, 78)
-collision_mask = 7
+collision_mask = 15
 
 [node name="ray8" type="RayCast2D" parent="eyes/rays" unique_id=221282268]
 target_position = Vector2(276, 114)
-collision_mask = 7
+collision_mask = 15
 
 [node name="ray9" type="RayCast2D" parent="eyes/rays" unique_id=1262679174]
 target_position = Vector2(258, 154)
-collision_mask = 7
+collision_mask = 15
 
 [node name="PointLight2D" type="PointLight2D" parent="eyes" unique_id=214478404]
 color = Color(1, 0, 0, 1)
