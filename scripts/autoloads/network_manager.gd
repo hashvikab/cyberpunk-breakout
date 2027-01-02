@@ -14,7 +14,8 @@ var lobby = "res://scenes/lobby_room.tscn"
 
 var current_level = 0
 var levels: Array[String] = [
-	"res://scenes/levels/level_0.tscn"
+	"res://scenes/levels/level_0.tscn",
+	"res://scenes/levels/level_finished.tscn"
 ]
 
 func _ready():
@@ -240,3 +241,8 @@ func unload_level() -> void:
 func confirm_unloaded() -> void:
 	var id = multiplayer.get_remote_sender_id()
 	unloaded_peers[id if id != 0 else 1] = true
+
+@rpc("any_peer", "call_local", "reliable")
+func request_level_finished() -> void:
+	if multiplayer.is_server():
+		load_level(levels.find("res://scenes/level_finished.tscn"))

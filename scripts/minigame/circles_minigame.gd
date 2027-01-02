@@ -1,5 +1,4 @@
-
-extends Control
+extends CanvasLayer
 
 # -----------------------------
 # GAME SETTINGS
@@ -19,6 +18,9 @@ extends Control
 
 # Door unlock score
 @export var unlock_score: int = 325
+
+# Circles spawn only inside this rectangle (assign in the Inspector)
+@export var spawn_area: TextureRect
 
 
 # -----------------------------
@@ -52,6 +54,7 @@ var ring_radius: float = 120.0
 
 var game_active: bool = false
 var waiting_for_next: bool = false
+var completed: bool = false
 
 
 # -----------------------------
@@ -62,21 +65,11 @@ func _ready():
 
 	randomize()
 
-	#var screen_size = get_viewport_rect().size
-#
-	## Instruction screen
-	#feedback_label.position = Vector2(
-		#screen_size.x / 2.0 - 250,
-		#screen_size.y / 2.0 - 120
-	#)
-#
-	#feedback_label.size = Vector2(500, 240)
-
 	feedback_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	feedback_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 
 	feedback_label.text = (
-        "HOW TO PLAY\n\n"
+		"HOW TO PLAY\n\n"
 		+ "Tap circles right as their outer rings close in!\n"
 		+ "Time your taps to score Perfect, Great or Good.\n\n"
 		+ "CLICK ANYWHERE TO START"
@@ -120,26 +113,20 @@ func start_game():
 
 func get_random_position() -> Vector2:
 
-	var screen_size = get_viewport_rect().size
+	var rect: Rect2 = spawn_area.get_global_rect()
 
-	var margin = starting_ring_radius + 20.0
+	# Keep the whole starting ring inside the rectangle
+	var margin = starting_ring_radius
 
-	var random_x = screen_size.x / 2.0
-	var random_y = screen_size.y / 2.0
+	var pos = rect.get_center()
 
-	if screen_size.x > margin * 2.0:
-		random_x = randf_range(
-			margin,
-			screen_size.x - margin
-		)
+	if rect.size.x > margin * 2.0:
+		pos.x = randf_range(rect.position.x + margin, rect.end.x - margin)
 
-	if screen_size.y > margin * 2.0:
-		random_y = randf_range(
-			margin,
-			screen_size.y - margin
-		)
+	if rect.size.y > margin * 2.0:
+		pos.y = randf_range(rect.position.y + margin, rect.end.y - margin)
 
-	return Vector2(random_x, random_y)
+	return pos
 
 
 # -----------------------------
@@ -163,7 +150,7 @@ func start_round():
 	current_duration = shrink_duration / difficulty
 
 	# Random position
-	game_arena.position = get_random_position()
+	game_arena.global_position = get_random_position()
 
 	feedback_label.text = "Round " + str(current_round)
 
@@ -313,8 +300,10 @@ func end_game():
 
 	if unlocked:
 
+		completed = true
+
 		feedback_label.text = (
-            "DOOR UNLOCKED!\n"
+			"DOOR UNLOCKED!\n"
 			+ "Final Score: " + str(score)
 		)
 
@@ -323,12 +312,17 @@ func end_game():
 	else:
 
 		feedback_label.text = (
-            "DOOR LOCKED!\n\n"
+			"DOOR LOCKED!\n\n"
 			+ "Final Score: " + str(score)
-			+ "\nYou need 325 points!"
+			+ "\nYou need " + str(unlock_score) + " points!"
 		)
 
 	minigame_finished.emit(unlocked, score)
+
+	if unlocked:
+		# Let the player see the result, then ask the host to move everyone
+		await get_tree().create_timer(1.5).timeout
+		NetworkManager.request_level_finished.rpc_id(1)
 
 
 # -----------------------------
@@ -337,7 +331,7 @@ func end_game():
 
 func _unhandled_input(event):
 
-	if game_active:
+	if game_active or completed:
 		return
 
 	if event is InputEventMouseButton:
